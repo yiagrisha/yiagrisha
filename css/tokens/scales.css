@@ -1,0 +1,27 @@
+/* Именованные шкалы размеров в px при базовом размере шрифта 16px. */
+
+:root {
+  --ids__spacer-s: 12px;
+  --ids__spacer-m: 24px;
+  --ids__spacer-l: 32px;
+  --ids__spacer-xl: 64px;
+
+  --ids__gap-s: 8px;
+  --ids__gap-m: 16px;
+  --ids__gap-l: 24px;
+
+  --ids__radius-s: 3.2px;
+  --ids__radius-m: 96px;
+  --ids__radius-pill: 9999px;
+
+  /* Радиус сквиркла .ids__rounded. Можно переопределять локально. */
+  --ids__radius: 24px;
+
+  --ids__border-width-s: 1px;
+  --ids__border-width-m: 2px;
+
+  --ids__duration-instant: 0s;
+  --ids__duration-fast: 0.1s;
+  --ids__duration-base: 0.5s;
+  --ids__easing-base: ease;
+}

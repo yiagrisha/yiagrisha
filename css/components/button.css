@@ -1,0 +1,33 @@
+.ids__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  gap: var(--ids__gap-s);
+  padding: var(--ids__gap-s) var(--ids__gap-m);
+  border: 0;
+  color: var(--ids__color-white);
+  background-color: var(--ids__color-gray-950);
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--ids__duration-fast) var(--ids__easing-base);
+}
+
+.ids__button:hover {
+  background-color: var(--ids__color-gray-800);
+}
+
+.ids__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ids a.ids__button,
+.ids a.ids__button:hover {
+  color: var(--ids__color-white);
+  text-decoration: none;
+}

@@ -1,0 +1,63 @@
+.ids__navbar {
+    display: block;
+    position: fixed;
+    top: 4.8px;
+    left: 4.8px;
+    z-index: 1;
+
+    @media (width < 1024px) {
+        position: static;
+        margin: 16px 0;
+
+    }
+}
+
+.ids__navbar ul li {
+    font-size: 12.8px;
+    border: solid var(--ids__border-width-s) transparent;
+
+    padding: 0;
+    margin-bottom: 0;
+
+    &::before {
+        content: '';
+    }
+
+    @media (width < 1024px) {
+        font-size: 16px;
+    }
+
+    a {
+        padding: 3.2px 8px 3.2px 4.8px;
+        border-radius: var(--ids__radius-s);
+        display: block;
+        text-decoration: none;
+
+        @media (width < 1024px) {
+            padding: 3.2px 0;
+        }
+    }
+}
+
+.ids__navbar .current {
+
+    a {
+        background-color: color-mix(in srgb, var(--ids__link) 10%, transparent);
+
+        @media (width < 1024px) {
+            background-color: transparent;
+        }
+
+        &:hover {
+            background-color: color-mix(in srgb, var(--ids__hover) 10%, transparent);
+            @media (width < 1024px) {
+            background-color: transparent;
+        }
+        }
+    }
+
+
+
+}
+.ids__nav-item {
+}

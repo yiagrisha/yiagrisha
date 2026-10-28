@@ -1,21 +1,47 @@
-* {
-  box-sizing: border-box;
-}
-
 /* Fonts */
 
 @font-face {
-  font-family: "Root UI";
+  font-family: "PT Root UI";
   font-style: normal;
+  font-weight: 300;
   font-display: swap;
-  src: url("../fonts/pt-root-ui_vf.woff2") format("woff2"),
-    url("../fonts/pt-root-ui_vf.woff") format("woff");
+  src: url("../fonts/PT-Root-UI.ofl/PT/PT/PT-Root-UI/pt-root-ui_light.woff2") format("woff2"),
+       url("../fonts/PT-Root-UI.ofl/PT/PT/PT-Root-UI/pt-root-ui_light.woff") format("woff");
+}
+
+@font-face {
+  font-family: "PT Root UI";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/PT-Root-UI.ofl/PT/PT/PT-Root-UI/pt-root-ui_regular.woff2") format("woff2"),
+       url("../fonts/PT-Root-UI.ofl/PT/PT/PT-Root-UI/pt-root-ui_regular.woff") format("woff");
+}
+
+@font-face {
+  font-family: "PT Root UI";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/PT-Root-UI.ofl/PT/PT/PT-Root-UI/pt-root-ui_medium.woff2") format("woff2"),
+       url("../fonts/PT-Root-UI.ofl/PT/PT/PT-Root-UI/pt-root-ui_medium.woff") format("woff");
+}
+
+@font-face {
+  font-family: "PT Root UI";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/PT-Root-UI.ofl/PT/PT/PT-Root-UI/pt-root-ui_bold.woff2") format("woff2"),
+       url("../fonts/PT-Root-UI.ofl/PT/PT/PT-Root-UI/pt-root-ui_bold.woff") format("woff");
 }
 
 body {
-  font-family: "Root UI";
+  max-width: 1200px;
+  font-family: "PT Root UI", sans-serif;
   -webkit-font-smoothing: antialiased;
-  font-weight: 400;  
+  font-weight: 400;
+  font-size: 16px;
 }
 
 /* Density */
@@ -25,53 +51,11 @@ body {
 }
 
 body {
-  font-size: 1em;
   line-height: var(--ids__density);
 }
 
-
 html {
-  /* Font-size calculation using variables */
-
-  --mobile-font-size-min: 14;
-  --mobile-font-size-max: 32;
-
-  --desktop-font-size-min: 11.5;
-  --desktop-font-size-max: 22.5;
-
-  --mobile-viewport-min: 320;
-  --mobile-desktop-breakpoint: 768;
-  --desktop-viewport-max: 1500;
-
-  font-size: calc(var(--mobile-font-size-min) * 1px);
-
-  @media screen and (min-width: 320px) {
-    font-size: calc(
-      var(--mobile-font-size-min) * 1px +
-        (var(--mobile-font-size-max) - var(--mobile-font-size-min)) *
-        (
-          (100vw - var(--mobile-viewport-min) * 1px) /
-            (var(--mobile-desktop-breakpoint) - var(--mobile-viewport-min))
-        )
-    );
-  }
-
-  @media screen and (min-width: 768px) {
-    font-size: calc(
-      var(--desktop-font-size-min) * 1px +
-        (var(--desktop-font-size-max) - var(--desktop-font-size-min)) *
-        (
-          (100vw - var(--mobile-desktop-breakpoint) * 1px) /
-            (var(--desktop-viewport-max) - var(--mobile-desktop-breakpoint))
-        )
-    );
-  }
-
-  @media screen and (min-width: 1500px) {
-    font-size: calc(var(--desktop-font-size-max) * 1px);
-  }
-
-  
+  font-size: 16px;
 }
 
 /* Smooth scroll for anchored links */

@@ -169,7 +169,7 @@
 }
 .pswp__error-msg {
 	margin: auto;
-	font-size: 1em;
+	font-size: 16px;
 	line-height: 1;
 	color: var(--pswp-error-text-color);
 }
