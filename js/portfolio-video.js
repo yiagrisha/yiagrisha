@@ -1,0 +1,72 @@
+document.querySelectorAll("[data-case-video]").forEach((frame) => {
+  const video = frame.querySelector("video");
+  const toggle = frame.querySelector("[data-video-toggle]");
+  const glyph = toggle?.querySelector(".portfolio-case-video__glyph");
+  if (!video) return;
+
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const desktopHover = matchMedia("(min-width: 720px) and (hover: hover) and (pointer: fine)");
+  let inView = false;
+  let preference = "auto";
+  let pressAnimation;
+  video.muted = true;
+
+  const sync = () => {
+    const playing = !video.paused && !video.ended;
+    frame.toggleAttribute("data-playing", playing);
+    toggle?.setAttribute("aria-label", playing ? "Pause video" : "Play video");
+  };
+
+  const play = () => {
+    video.play().catch(sync); // A blocked autoplay leaves the frame available to click.
+    sync();
+  };
+
+  const updatePlayback = () => {
+    if (!inView || document.hidden || preference === "pause" ||
+        (motion.matches && preference === "auto")) {
+      video.pause();
+      sync();
+    } else if (video.paused) {
+      play();
+    }
+  };
+
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener("click", (event) => {
+      if (!motion.matches) {
+        pressAnimation?.cancel();
+        const desktop = desktopHover.matches && event.pointerType !== "touch";
+        const target = desktop ? glyph : frame;
+        const scale = desktop ? 0.82 : 0.975;
+        pressAnimation = target?.animate([
+          { transform: "scale(1)", easing: "ease-out" },
+          { transform: `scale(${scale})`, offset: 0.31, easing: "ease-out" },
+          { transform: "scale(1)" },
+        ], { duration: desktop ? 175 : 215 });
+      }
+
+      if (video.paused || video.ended) {
+        preference = "play";
+        play();
+      } else {
+        preference = "pause";
+        video.pause();
+        sync();
+      }
+    });
+  }
+
+  ["play", "pause", "ended"].forEach((event) => video.addEventListener(event, sync));
+  document.addEventListener("visibilitychange", updatePlayback);
+  motion.addEventListener("change", () => {
+    if (motion.matches) pressAnimation?.cancel();
+    updatePlayback();
+  });
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    updatePlayback();
+  }).observe(frame);
+  sync();
+});

@@ -1,0 +1,35 @@
+/* Reusable list of links and actions for popovers and disclosures. */
+.ids .list-menu {
+  --list-menu-radius: 16px;
+  display: grid;
+  margin: 0;
+  padding: var(--list-menu-inset, 2px);
+  list-style: none;
+  border-radius: var(--list-menu-radius);
+  corner-shape: squircle;
+  background: var(--list-menu-surface, white);
+  box-shadow: 0 2px 4px rgb(2 2 2 / 5%), 0 6px 16px rgb(2 2 2 / 8%);
+}
+
+.ids .list-menu > li { margin: 0; padding: 0; list-style: none; }
+.ids .list-menu > li::before { content: none; }
+
+.ids .list-menu .list-menu__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--list-menu-row-height, 40px);
+  padding: 0 14px;
+  border-radius: calc(var(--list-menu-radius) - var(--list-menu-inset, 2px));
+  corner-shape: squircle;
+  white-space: nowrap;
+  color: var(--list-menu-ink, #020202);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .ids .list-menu .list-menu__item:hover {
+    background: color-mix(in srgb, var(--list-menu-ink, #020202) var(--portfolio-hover-alpha), transparent);
+    color: var(--list-menu-ink, #020202);
+  }
+}

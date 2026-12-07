@@ -2,10 +2,9 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-    <title>Пример двухколоночной страницы</title>
-    <link rel="icon" type="image/png" href="images/favicon-inverted.png" />
+    <title>yiagrisha</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon-material-newspaper.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preload" href="fonts/PT-Root-UI.ofl/PT/PT/PT-Root-UI/pt-root-ui_regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/tokens/palette.css?v=black-hover" />
     <link rel="stylesheet" href="css/tokens/colors.css?v=black-hover" />
     <link rel="stylesheet" href="css/reset.css" />
@@ -15,137 +14,185 @@
     <link rel="stylesheet" href="css/components/ids.css" />
     <link rel="stylesheet" href="css/components/button.css" />
     <link rel="stylesheet" href="css/components/gen-cover.css" />
-    <link rel="stylesheet" href="css/layout-sample.css?v=brand-highlights" />
+    <link rel="stylesheet" href="css/components/list-menu.css?v=contact-clearance" />
+    <link rel="stylesheet" href="css/layout-sample.css?v=contact-popover-radius" />
+    <link rel="stylesheet" href="css/portfolio-mixtape.css?v=equal-squircle-24" />
+    <link rel="stylesheet" href="css/portfolio-badges.css?v=logo-links" />
   </head>
 
   <body class="ids portfolio-page">
     <main>
       <div class="ids__wrapper XL portfolio-layout">
         <section class="left-column">
-          <img src="images/avatar.png" alt="Аватар" class="portfolio-avatar" />
-          <div class="ids__space M portfolio-avatar-space" aria-hidden="true"></div>
-          <h1 class="portfolio-section-title" data-portfolio-heading>Grisha Silin</h1>
-          <div class="ids__space S" aria-hidden="true"></div>
-          <p class="portfolio-description" data-portfolio-description></p>
-          <div class="ids__space M portfolio-description-space" aria-hidden="true"></div>
-          <section class="portfolio-experience" aria-labelledby="experience-title">
-            <h2 class="portfolio-section-title" id="experience-title">Experience</h2>
-            <div class="ids__space S" aria-hidden="true"></div>
-            <ul class="portfolio-experience__list">
-              <li class="portfolio-experience__item" data-experience-brand="mvideo">
-                <span class="portfolio-experience__logo" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-<mask id="mask0_460_423" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
-<path d="M0 16C0 2.824 2.824 0 16 0C29.176 0 32 2.824 32 16C32 29.176 29.176 32 16 32C2.824 32 0 29.176 0 16Z" fill="url(#paint0_linear_460_423)"/>
-</mask>
-<g mask="url(#mask0_460_423)">
-<path d="M0 16C0 2.824 2.824 0 16 0C29.176 0 32 2.824 32 16C32 29.176 29.176 32 16 32C2.824 32 0 29.176 0 16Z" fill="#333333"/>
-<path d="M10.3855 25.7777C14.0365 25.7777 15.9563 22.16 17.6319 17.2647H17.902C17.2269 21.4939 17.4415 25.7777 21.4716 25.7777C25.0948 25.7777 26.826 22.1327 28.3389 17.2647H28.6089C27.9061 21.4157 28.0948 25.7777 32.2322 25.7777C35.8554 25.7777 37.8826 22.2128 38.6666 17.2902H36.1256C35.8277 18.3802 35.3135 19.4448 34.3683 19.4448C32.3949 19.4448 33.4769 16.1983 34.3407 12.1293L35.5854 6.22217H29.5023C29.5023 6.22217 26.2841 19.4448 23.7428 19.4448C21.8766 19.4448 22.7959 15.8271 23.58 12.0746L24.7989 6.22217H18.7157C17.5802 10.6115 15.1739 19.4448 12.9286 19.4448C12.198 19.4448 12.0094 18.9917 12.0094 18.4076C12.0094 18.0345 12.1166 17.636 12.2535 17.2902H6.6827C6.38493 18.4603 6.22217 19.5777 6.22217 20.7224C6.22217 23.5958 7.30415 25.7777 10.3855 25.7777Z" fill="#FDFDFF"/>
-</g>
-<defs>
-<linearGradient id="paint0_linear_460_423" x1="0" y1="32" x2="32" y2="0" gradientUnits="userSpaceOnUse">
-<stop stop-color="#7EBE1F"/>
-<stop offset="1" stop-color="#B5E168"/>
-</linearGradient>
-</defs>
-</svg></span>
-                <div class="portfolio-experience__details">
-                  <span class="portfolio-experience__company">M.Video → Seller Portal</span>
-                  <span class="portfolio-experience__years">2025–now</span>
+          <div class="portfolio-profile">
+            <div class="portfolio-intro-media">
+              <div class="portfolio-avatar-frame ids__rounded" data-portrait-scroll data-portrait-take="dec07" data-portrait-framing="closeup" data-cable-exit=".39">
+                <img src="images/portfolio/portrait-dec07-closeup/000.jpg" alt="Grisha Silin wearing earphones" class="portfolio-avatar" width="120" height="160" />
+              </div>
+              <div class="portfolio-badge-box" data-badge-box>
+                <ul class="portfolio-badge-field" aria-label="Industries and products" role="list">
+                  <li class="portfolio-badge is-tag" data-badge>Fintech</li>
+                  <li class="portfolio-badge is-logo" data-badge><a class="portfolio-badge-link" data-badge-hover href="https://www.tbank-online.com/" target="_blank" rel="noopener noreferrer"><img src="images/Tbank.svg" alt="T-Bank" width="25" height="25" /></a></li>
+                  <li class="portfolio-badge is-tag" data-badge>B2B</li>
+                  <li class="portfolio-badge is-logo" data-badge><a class="portfolio-badge-link" data-badge-hover href="https://kreditka.expert/" target="_blank" rel="noopener noreferrer"><img src="images/portfolio/profile-badges/kreditka.png" alt="Kreditka.Expert" width="25" height="25" /></a></li>
+                  <li class="portfolio-badge is-tag" data-badge>B2C</li>
+                  <li class="portfolio-badge is-tag is-pro" data-badge><a class="portfolio-badge-link" data-badge-hover href="https://sellers.mvideo.ru/" target="_blank" rel="noopener noreferrer"><img src="images/portfolio/profile-badges/pro.svg" alt="PRO" width="37" height="10" /></a></li>
+                  <li class="portfolio-badge is-logo" data-badge><a class="portfolio-badge-link" data-badge-hover href="https://www.mvideo.ru/info/marketplace" target="_blank" rel="noopener noreferrer"><img src="images/portfolio/profile-badges/mvideo.png" alt="M.Video" width="25" height="25" /></a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="ids__space M portfolio-avatar-space" aria-hidden="true"></div>
+            <h1 class="portfolio-section-title" data-portfolio-heading>Grisha Silin <span class="portfolio-heading-cross">×</span> @yiagrisha</h1>
+            <div class="ids__space S portfolio-title-space" aria-hidden="true"></div>
+            <div class="portfolio-description" lang="en"><p class="portfolio-copy-paragraph">I design stuff. Built a&nbsp;product <span class="portfolio-no-break">at <a class="portfolio-tbank-mention" href="https://www.tbank-online.com/" target="_blank" rel="noopener noreferrer">T-Bank</a>.</span> Now working <span class="portfolio-no-break">at <a class="portfolio-mvideo-link" href="https://www.mvideo.ru/" target="_blank" rel="noopener noreferrer">M.Video</a></span></p></div>
+            <div class="ids__space L portfolio-contact-space" aria-hidden="true"></div>
+            <div class="portfolio-contacts" data-contact-disclosure>
+              <div class="portfolio-contacts__surface">
+                <button class="portfolio-contact-toggle" type="button" aria-expanded="false" aria-controls="portfolio-contact-links">
+                  <span>Contact</span>
+                </button>
+                <div class="portfolio-contact-panel" id="portfolio-contact-links" inert>
+                  <div class="portfolio-contact-panel__clip">
+                    <ul class="portfolio-contact-links list-menu" role="list">
+                      <li>
+                        <button class="portfolio-copy-email list-menu__item" type="button" data-copy-email="yiagrisha69@gmail.com" aria-label="Copy email address">
+                          <span class="portfolio-copy-email__label" aria-hidden="true">Cop<span class="portfolio-copy-email__tail"><span class="portfolio-copy-email__original"><span>y</span>&nbsp;<span>Email</span></span><span class="portfolio-copy-email__success"><span>i</span><span>e</span><span>d</span></span></span></span>
+                        </button>
+                      </li>
+                      <li><a class="list-menu__item" href="https://t.me/yiagrisha" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+                      <li><a class="list-menu__item" href="https://www.linkedin.com/in/yiagrisha/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                      <li><a class="list-menu__item" href="https://x.com/yiagrisha69" target="_blank" rel="noopener noreferrer">Twitter</a></li>
+                    </ul>
+                  </div>
                 </div>
-              </li>
-              <li class="portfolio-experience__item" data-experience-brand="tbank">
-                <span class="portfolio-experience__logo" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-<mask id="mask0_460_419" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
-<path d="M0 16C0 2.824 2.824 0 16 0C29.176 0 32 2.824 32 16C32 29.176 29.176 32 16 32C2.824 32 0 29.176 0 16Z" fill="url(#paint0_linear_460_419)"/>
-</mask>
-<g mask="url(#mask0_460_419)">
-<path d="M0 16C0 2.824 2.824 0 16 0C29.176 0 32 2.824 32 16C32 29.176 29.176 32 16 32C2.824 32 0 29.176 0 16Z" fill="#333333"/>
-<path d="M7 9V15.078C7.85349 14.1394 9.40528 13.5042 11.1796 13.5042H13.1077V20.5698C13.1077 22.4496 12.5832 24.095 11.805 25H20.192C19.4155 24.0941 18.8922 22.4508 18.8922 20.5734V13.5042H20.8204C22.5947 13.5042 24.1465 14.1394 25 15.078V9H7Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FDFDFF"/>
-</g>
-<defs>
-<linearGradient id="paint0_linear_460_419" x1="0" y1="32" x2="32" y2="0" gradientUnits="userSpaceOnUse">
-<stop stop-color="#7EBE1F"/>
-<stop offset="1" stop-color="#B5E168"/>
-</linearGradient>
-</defs>
-</svg></span>
-                <div class="portfolio-experience__details">
-                  <span class="portfolio-experience__company">T-Bank → Kreditka</span>
-                  <span class="portfolio-experience__years">2023–2025</span>
-                </div>
-              </li>
-            </ul>
-          </section>
-          <div class="ids__space L" aria-hidden="true"></div>
-          <div class="portfolio-contacts">
-            <a class="ids__button ids__rounded portfolio-telegram" href="https://t.me/yiagrisha">
-              <img src="images/Telegram.svg" alt="" aria-hidden="true" />
-              <span>Telegram</span>
-            </a>
-            <div class="portfolio-contact-links">
-              <a href="https://www.linkedin.com/in/yiagrisha/?isSelfProfile=true" target="_blank" rel="noopener noreferrer">Linked In</a>
-              <a href="https://x.com/yiagrisha69" target="_blank" rel="noopener noreferrer">Twitter</a>
-              <button class="portfolio-copy-email" type="button" data-copy-email="yiagrisha69@gmail.com" aria-label="Copy email address">
-                <span class="portfolio-copy-email__copy" aria-hidden="true">Copy Email</span>
-                <span class="portfolio-copy-email__copied" aria-hidden="true">Copied!</span>
-              </button>
+              </div>
             </div>
           </div>
+          <section class="mixtape" data-mixtape aria-label="Cassette player" hidden>
+            <div class="mixtape-stage">
+              <div class="mixtape-shelf" data-tape-shelf aria-label="Cassette shelf"></div>
+              <div class="mixtape-deck" data-tape-deck role="group" aria-label="Portable cassette player">
+                <svg class="mixtape-deck__case" width="97" height="79" viewBox="0 0 97 79" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="deck-earpods-plug" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop stop-color="#dedfe2"/>
+                      <stop offset=".38" stop-color="#fff"/>
+                      <stop offset=".68" stop-color="#f5f5f6"/>
+                      <stop offset="1" stop-color="#b9bbc1"/>
+                    </linearGradient>
+                    <linearGradient id="deck-blue" x2="0" y2="1">
+                      <stop stop-color="#2b4e80"/><stop offset="1" stop-color="#162643"/>
+                    </linearGradient>
+                    <linearGradient id="deck-silver" x2="0" y2="1">
+                      <stop stop-color="#fcfcfc"/><stop offset="1" stop-color="#a8a9aa"/>
+                    </linearGradient>
+                    <linearGradient id="deck-glass" x2=".75" y2="1">
+                      <stop stop-color="#141b24"/><stop offset=".68" stop-color="#2d3641"/>
+                      <stop offset="1" stop-color="#1d2632"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="1.8" y="13" width="95" height="66" rx="2.3" fill="url(#deck-blue)"/>
+                  <rect x="14.7" y="23" width="2.2" height="56" fill="#0a111e"/>
+                  <rect class="mixtape-deck__key mixtape-deck__key--stop" x="15" y="9.5" width="16" height="3.3" rx=".6" fill="url(#deck-silver)"/>
+                  <path d="M2 15a2 2 0 0 1 2-2h91a2 2 0 0 1 2 2v9H2Z" fill="url(#deck-silver)"/>
+                  <path d="M2 24.3h95" stroke="#9299a8" stroke-width=".65"/>
+                  <rect class="mixtape-deck__key mixtape-deck__key--play" x="39" y="11" width="12" height="2" rx=".45" fill="url(#deck-silver)"/>
+                  <rect x="53" y="11" width="12" height="2" rx=".45" fill="url(#deck-silver)"/>
+                  <g transform="translate(97 11) scale(-1 1)">
+                    <path d="M94 26.6h4v4.8h-4a1 1 0 0 1-1-1v-2.8a1 1 0 0 1 1-1Z" fill="#505867"/>
+                    <rect data-cable-jack x="97" y="27.2" width="9" height="3.6" rx="1" fill="url(#deck-earpods-plug)"/>
+                  </g>
+                  <path d="M96.4 30v47" stroke="#0a1428" stroke-width="1.2" stroke-linecap="round"/>
+                  <rect x="0" y="56" width="2" height="12" rx="1" fill="#e88945"/>
+                  <path d="M47 69.915l9.5-4v2.2H66v3.5h-9.5v2.2Z" fill="none" stroke="#8094ad" stroke-width=".6"/>
+                  <rect x="33" y="40.73" width="48" height="20" rx="1.7" fill="#b6bdc1" opacity=".9"/>
+                  <rect x="34" y="41.73" width="46" height="18" rx="1.15" fill="url(#deck-glass)"/>
+                  <g data-deck-logo="sony" transform="translate(22 63) rotate(-90)" fill="#d9e0ed"><svg width="24" height="4.7" viewBox="0 0 1280 225.27997" preserveAspectRatio="none"><path d="m 456.0129,225.27997 c -46.41279,0 -89.42079,-13.82399 -118.09279,-39.60319 A 96.895989,96.895989 0 0 1 305.79212,112.48639 98.329588,98.329588 0 0 1 337.92011,39.551995 C 364.54411,15.359998 411.64811,0 456.0129,0 c 49.07519,0 88.37119,12.364799 118.39999,39.603195 a 97.407989,97.407989 0 0 1 31.69279,72.883195 101.52959,101.52959 0 0 1 -31.69279,73.19039 c -27.9808,25.9328 -71.9104,39.60319 -118.39999,39.60319 v -29.64479 c 24.6016,0 47.43679,-8.4992 63.38559,-24.3712 15.9488,-15.872 23.1936,-35.1232 23.1936,-58.87999 0,-22.681601 -7.9616,-43.878398 -23.1936,-58.879996 -15.744,-15.487998 -39.11679,-24.217597 -63.38559,-24.217597 -24.2688,0 -47.74399,8.652799 -63.48799,24.217597 -15.1808,15.027198 -23.04,36.300795 -23.04,58.879996 a 82.35519,82.35519 0 0 0 23.04,58.87999 c 15.744,15.6928 39.06559,24.3712 63.48799,24.3712 z M 117.12014,0 C 92.313748,0 64.128151,4.6591995 40.320154,15.359998 18.099355,25.292797 1.5754749e-4,41.241595 1.5754749e-4,67.686392 A 54.220794,54.220794 0 0 0 14.720156,104.95999 c 6.425599,5.9392 16.793599,16.0256 43.878396,21.9648 12.108798,2.55999 37.990395,6.68159 63.769588,9.39519 25.7792,2.7136 50.7648,5.12 61.0048,7.8592 8.1408,2.0736 21.83679,4.8896 21.83679,20.2496 0,15.36 -14.41279,19.968 -16.92159,20.9664 -2.5088,0.9984 -19.8144,8.9344 -50.8928,8.9344 a 216.42237,216.42237 0 0 1 -60.59519,-10.4192 c -11.596799,-4.1472 -23.756797,-9.6 -35.097596,-23.4496 a 40.268795,40.268795 0 0 1 -7.295999,-22.2208 H 6.2465567 v 78.84799 H 37.529754 v -10.67519 a 4.4543995,4.4543995 0 0 1 6.7584,-3.84 246.42557,246.42557 0 0 0 45.772794,14.79679 c 16.435202,3.4304 27.059192,5.9136 47.487992,5.9136 a 202.62398,202.62398 0 0 0 63.6416,-8.9856 111.07839,111.07839 0 0 0 37.81119,-18.66239 51.814394,51.814394 0 0 0 20.24959,-41.4976 58.060793,58.060793 0 0 0 -16.35839,-40.80639 72.012792,72.012792 0 0 0 -20.1728,-13.798402 148.60798,148.60798 0 0 0 -24.88319,-8.678399 c -16.2304,-3.967999 -52.6848,-8.934399 -70.1184,-10.675198 -18.27839,-1.8944 -49.99679,-4.5312 -62.668789,-8.447999 -3.839999,-1.2032 -11.673599,-4.9152 -11.673599,-14.003199 0,-6.476799 3.584,-11.955198 10.649599,-16.383998 C 75.26415,34.303996 97.945747,29.926396 121.60014,29.926396 a 166.98878,166.98878 0 0 1 66.7136,13.030399 72.857591,72.857591 0 0 1 15.87199,9.471999 47.718394,47.718394 0 0 1 15.6416,26.163197 h 25.2672 V 9.9583988 h -28.16 v 7.9615992 c 0,2.56 -2.56,5.939199 -7.68,3.1488 C 196.55694,14.463998 160.87054,0.17919998 117.12014,0 Z m 618.21433,12.595199 137.62558,124.185581 -1.408,-83.609586 c -0.1536,-10.982399 -2.1504,-15.564798 -14.0288,-15.564798 H 831.66726 V 12.595199 h 117.75998 v 25.011197 h -25.26719 c -12.0832,0 -12.8,3.891199 -13.0048,15.564798 l 2.1248,159.769586 h -40.32 L 714.41927,71.475192 V 171.85278 c 0.128,10.9312 0.64,16.0768 11.8784,16.0768 h 28.16 v 25.0112 H 639.02728 v -25.0112 h 27.0336 c 10.08639,0 9.67679,-9.6256 9.67679,-16.64 V 54.118394 c 0,-7.679999 -1.0752,-16.486398 -16.89599,-16.486398 h -21.9136 V 12.595199 Z M 1083.776,187.87838 a 55.859193,55.859193 0 0 0 6.9632,-0.4352 8.627199,8.627199 0 0 0 5.4272,-4.8128 28.006397,28.006397 0 0 0 0.5376,-5.4016 v -39.552 c 0,-1.3312 0,-1.3568 -1.6896,-3.456 -1.6896,-2.0992 -72.0896,-81.919986 -75.2896,-85.503986 -3.9936,-4.351999 -11.008,-11.084798 -21.68316,-11.084798 h -24.448 V 12.595199 h 137.98396 v 24.985597 h -16.64 c -3.84,0 -6.4,3.660799 -3.1232,7.679999 0,0 46.4384,55.551995 46.8736,56.140795 0.4352,0.5888 0.8192,0.7168 1.408,0.1792 0.5888,-0.5376 47.5904,-55.807995 47.9488,-56.319995 a 4.7871994,4.7871994 0 0 0 -4.096,-7.679999 h -17.0752 V 12.595199 H 1280 v 25.036797 h -25.2672 c -9.1648,0 -12.8,1.689599 -19.7888,9.471998 l -76.16,86.886386 a 5.3759994,5.3759994 0 0 0 -0.9216,3.6864 v 39.5264 a 28.159997,28.159997 0 0 0 0.5632,5.4016 8.524799,8.524799 0 0 0 5.4016,4.8128 50.611194,50.611194 0 0 0 6.912,0.4352 h 25.8304 v 25.0368 h -137.2672 v -25.0368 z"/></svg></g>
+                  <g data-deck-logo="walkman" transform="translate(87 64.2) rotate(-90)" fill="#d9e0ed"><svg width="27" height="5" viewBox="0 0 182.66025 36.609749" preserveAspectRatio="none"><g transform="translate(-109.60144,-476.26935)"><path d="m 246.48828,498.75781 c 0,-2.70312 2.19141,-4.89062 4.89453,-4.89062 2.70313,0 4.89453,2.1875 4.89453,4.89062 0,2.69922 -2.1914,4.88672 -4.89453,4.88672 -2.70312,0 -4.89453,-2.1875 -4.89453,-4.88672"/><path d="m 262.85156,492.62109 0.004,16.13672 h -5.91016 v -16.13672 l -0.0117,-1.11718 c 0,-3.08204 -2.5,-5.58204 -5.58593,-5.58204 -3.08594,0 -5.58594,2.5 -5.58594,5.58204 l -0.0117,1.11718 v 16.13672 h -5.92969 l 0.0195,-16.13672 0.0156,-1.11718 c 0,-6.34375 5.14453,-11.48438 11.49219,-11.48438 6.34765,0 11.49218,5.14063 11.49218,11.48438 l 0.0117,1.11718"/><path d="m 288.51172,492.62109 v 16.13672 h -5.91016 v -16.13672 l -0.0117,-1.11718 c 0,-3.08204 -2.5,-5.58204 -5.58593,-5.58204 -3.08594,0 -5.58594,2.5 -5.58594,5.58204 l -0.0117,1.11718 v 16.13672 h -5.92969 l 0.0195,-16.13672 0.0156,-1.11718 c 0,-6.34375 5.14453,-11.48438 11.49219,-11.48438 6.34765,0 11.49218,5.14063 11.49218,11.48438 l 0.0156,1.11718"/><path d="m 150.22266,498.75781 c 0,-2.70312 2.1875,-4.89062 4.89062,-4.89062 2.70313,0 4.89453,2.1875 4.89453,4.89062 0,2.69922 -2.1914,4.88672 -4.89453,4.88672 -2.70312,0 -4.89062,-2.1875 -4.89062,-4.88672"/><path d="m 166.58594,492.62109 0.004,16.13672 h -5.91015 v -16.13672 l -0.0156,-1.11718 c 0,-3.08204 -2.5,-5.58204 -5.58594,-5.58204 -3.08203,0 -5.58593,2.5 -5.58593,5.58204 l -0.0117,1.11718 v 16.13672 h -5.92578 l 0.0195,-16.13672 0.0117,-1.11718 c 0,-6.34375 5.14453,-11.48438 11.49218,-11.48438 6.35157,0 11.4961,5.14063 11.4961,11.48438 l 0.0117,1.11718"/><path d="m 175.21094,480.39844 h -5.92188 l -0.0156,22.17578 0.0117,0.38672 c 0,0.0234 0,-0.0234 0,0 0.0352,3.16015 2.67187,5.7539 5.83593,5.78906 0.0234,0 -0.0234,0 0,0 l 0.72266,0.0273 10.05078,0.008 v -5.4375 h -10.05469 c -0.38672,0 -0.70312,-0.3125 -0.70312,-0.69922 l 0.0742,-22.25"/><path d="m 231.625,488.37891 0.0273,1.02734 0.008,19.35156 h 5.54687 v -19.3164 l -0.0273,-1.27344 c 0,-4.44922 -3.70703,-8.14453 -8.25,-8.14453 -2.44532,0 -4.30469,1.13672 -5.51172,2.8789 -1.20703,-1.74218 -3.06641,-2.8789 -5.51172,-2.8789 -4.54297,0 -8.24609,3.72656 -8.24609,8.17578 l -0.0273,1.24219 -0.0156,19.3164 h 5.55859 l 0.008,-19.3164 0.0273,-1.0625 c 0,-1.49219 1.22265,-2.77735 2.71875,-2.77735 1.49609,0 2.71875,1.35156 2.71875,2.84766 l 0.0273,0.99219 0.008,19.3164 h 5.46875 l 0.008,-19.3164 0.0273,-0.99219 c 0,-1.4961 1.22266,-2.84766 2.71875,-2.84766 1.49219,0 2.71875,1.28516 2.71875,2.77735"/><path d="m 193.43359,508.75781 h -5.91015 v -28.35937 h 5.90625 v 11.48828 l 2.58203,0.043 c 2.97656,0 5.39062,-2.41016 5.39062,-5.38672 l 0.0117,-0.71485 v -5.42968 h 5.59375 l -0.004,5.84765 -0.0117,0.66797 c 0,-1.01562 -0.0391,5.71094 -4.41407,7.67188 4.41016,1.9375 4.41016,8.76953 4.41016,7.7539 L 207,503.30859 v 5.44922 h -5.55859 l 0.0156,-5.41406 -0.0117,-0.73047 v -0.0273 c 0,-2.97266 -2.49219,-5.46485 -5.46875,-5.46485 h -2.55078 v 11.63672"/><path d="m 118.93359,500.77734 -0.0273,-1.03125 -0.008,-19.34765 h -5.54688 v 19.3125 l 0.0273,1.27734 c 0,4.44922 3.70703,8.14063 8.2539,8.14063 2.44141,0 4.30078,-1.13672 5.50782,-2.87891 1.21093,1.74219 3.07031,2.87891 5.51171,2.87891 4.54297,0 8.2461,-3.72266 8.2461,-8.17188 l 0.0273,-1.24609 0.0156,-19.3125 h -5.5586 l -0.008,19.3125 -0.0273,1.0664 c 0,1.49219 -1.22266,2.77344 -2.71875,2.77344 -1.49219,0 -2.71875,-1.35156 -2.71875,-2.84375 l -0.0273,-0.99609 -0.008,-19.3125 h -5.46875 l -0.008,19.3125 -0.0273,0.99609 c 0,1.49219 -1.22265,2.84375 -2.71875,2.84375 -1.49218,0 -2.71875,-1.28125 -2.71875,-2.77344"/></g></svg></g>
+                </svg>
+                <div class="mixtape-deck__well" data-tape-well aria-hidden="true">
+                  <span class="mixtape-deck__fallback"><i></i><i></i></span>
+                </div>
+                <button class="mixtape-deck__eject" type="button" data-tape-eject hidden aria-label="Eject cassette" title="Eject cassette">
+                  <svg width="10" height="29" viewBox="0 0 10 29" aria-hidden="true"><path d="M1 1h1.5v27H1zM4 1v27l5-13.5Z" fill="currentColor"/></svg>
+                </button>
+                <button class="mixtape-deck__reinsert" type="button" data-tape-reinsert hidden aria-label="Push cassette back in" title="Push cassette back in">
+                  <svg width="10" height="29" viewBox="0 0 10 29" aria-hidden="true"><path d="M1 1h1.5v27H1zM4 1v27l5-13.5Z" transform="translate(10 0) scale(-1 1)" fill="currentColor"/></svg>
+                </button>
+                <button class="mixtape-deck__grip" type="button" data-tape-grip hidden aria-label="Return cassette to shelf"></button>
+                <svg class="mixtape-deck__lid" width="97" height="79" viewBox="0 0 97 79" aria-hidden="true">
+                  <rect x="33.4" y="41.13" width="47.2" height="19.2" rx="1.4" fill="none" stroke="#c4cbd3" stroke-width=".8"/>
+                  <path d="M35 42.73h23L35 53.73Zm44 8v8H65Z" fill="#dbe9ff" opacity=".10"/>
+                </svg>
+              </div>
+            </div>
+            <div class="mixtape-transport-dock">
+              <div class="mixtape-transport" data-tape-transport role="group" aria-label="Cassette playback">
+                <div class="mixtape-transport__info" aria-live="polite">
+                  <span data-tape-title></span>
+                  <span data-tape-artist></span>
+                </div>
+                <div class="mixtape-transport__keys" data-tape-keys hidden>
+                  <button type="button" data-tape-skip="-1" aria-label="Rewind" title="Hold to rewind" disabled>
+                    <svg width="13" height="12" viewBox="0 0 14 12" aria-hidden="true"><path d="M7 2 1 6l6 4Zm6 0L7 6l6 4Z" fill="currentColor"/></svg>
+                  </button>
+                  <button type="button" data-tape-toggle aria-label="Pause cassette" title="Pause cassette">
+                    <svg class="mixtape-transport__pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zm4 0h2v8H7z" fill="currentColor"/></svg>
+                    <svg class="mixtape-transport__play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2v8l6-4Z" fill="currentColor"/></svg>
+                  </button>
+                  <button type="button" data-tape-skip="1" aria-label="Fast-forward" title="Hold to fast-forward" disabled>
+                    <svg width="13" height="12" viewBox="0 0 14 12" aria-hidden="true"><path d="M1 2v8l6-4Zm6 0v8l6-4Z" fill="currentColor"/></svg>
+                  </button>
+                </div>
+                <input class="mixtape-transport__seek" data-tape-seek type="range" min="0" max="1" step="any" value="0" aria-label="Cassette playback position" hidden disabled />
+              </div>
+            </div>
+            <audio data-tape-audio preload="none"></audio>
+          </section>
         </section>
 
         <section class="portfolio-visuals" aria-label="Cases">
-          <article class="portfolio-project" data-portfolio-project data-project-code="Grisha Silin" data-project-title="@yiagrisha" data-project-heading="Grisha Silin">
-            <p class="portfolio-project__description">
-              I design stuff for more than 3 years <span class="portfolio-no-break">now.&nbsp;Currently</span> designing interfaces <span class="portfolio-no-break">and&nbsp;software</span> at
-              <a class="portfolio-mvideo-link" href="https://www.mvideo.ru/" target="_blank" rel="noopener noreferrer" aria-label="M.Video">
-                M.Video
-              </a>
-            </p>
-            <ids-gen-cover palette="cobalt-teal" seed-a="27" seed-b="4" role="img" aria-label="Генеративная обложка проекта M.Video"></ids-gen-cover>
-          </article>
-          <article class="portfolio-project" data-portfolio-project data-project-code="2026" data-project-company="MV" data-project-title="Seller portal" data-project-heading="M.Video">
-            <div class="portfolio-project__copy">
-              <h2 class="portfolio-section-title">M.Video</h2>
-            <p class="portfolio-project__description">
-              I’m a part of a team, building <span class="portfolio-no-break">infrastructure&nbsp;for</span>  sellers to provide <span class="portfolio-no-break">their&nbsp;goods</span> on
-              <a class="portfolio-mvideo-link" href="https://www.mvideo.ru/" target="_blank" rel="noopener noreferrer" aria-label="M.Video">
-                M.Video
-              </a>
-              marketplace
-            </p>
+          <article class="portfolio-project" data-portfolio-project data-project-code="Grisha Silin" data-project-title="@yiagrisha" data-project-heading="Grisha Silin × @yiagrisha">
+            <div class="portfolio-case-video ids__rounded" data-case-video>
+              <video id="seller-portal-reel" src="images/portfolio/video/kniga-skeleton-v2-dec07.mp4" poster="images/portfolio/video/kniga-skeleton-v2-dec07.jpg" muted loop playsinline preload="none" aria-label="M.Video seller portal demo"></video>
+              <button type="button" class="portfolio-case-video__toggle" data-video-toggle hidden
+                aria-label="Play video" aria-controls="seller-portal-reel">
+                <span class="portfolio-case-video__glyph" aria-hidden="true">
+                  <svg class="portfolio-case-video__play" width="32" height="32" viewBox="0 0 32 32">
+                    <path d="M10 5.8a1.5 1.5 0 0 0-2.3 1.3v17.8a1.5 1.5 0 0 0 2.3 1.3l15.7-8.9a1.5 1.5 0 0 0 0-2.6Z" fill="currentColor"/>
+                  </svg>
+                  <svg class="portfolio-case-video__pause" width="32" height="32" viewBox="0 0 32 32">
+                    <rect x="8" y="6" width="5.5" height="20" rx="1.4" fill="currentColor"/>
+                    <rect x="18.5" y="6" width="5.5" height="20" rx="1.4" fill="currentColor"/>
+                  </svg>
+                </span>
+              </button>
             </div>
-            <ids-gen-cover palette="billboard" seed-a="12" seed-b="68" role="img" aria-label="Генеративная обложка инфраструктуры продавцов M.Video"></ids-gen-cover>
-          </article>
-          <article class="portfolio-project" data-portfolio-project data-project-code="2026" data-project-company="MV" data-project-title="Client app" data-project-heading="M.Video">
-            <div class="portfolio-project__copy">
-              <h2 class="portfolio-section-title">M.Video</h2>
-            <p class="portfolio-project__description">
-              I also help out a team, working with <span class="portfolio-no-break">the&nbsp;interfaces</span> of a marketplace itself, building parts of a clients app
-            </p>
+            <div class="portfolio-project__description" lang="en">
+              <p class="portfolio-copy-paragraph">An onboarding book for&nbsp;new features on&nbsp;<a href="https://www.mvideo.ru/" target="_blank" rel="noopener noreferrer">M.Video</a>’s seller&nbsp;portal</p>
             </div>
-            <ids-gen-cover palette="prism" seed-a="31" seed-b="19" role="img" aria-label="Генеративная обложка интерфейсов маркетплейса"></ids-gen-cover>
           </article>
-          <article class="portfolio-project" data-portfolio-project data-project-code="2025" data-project-company="TB" data-project-title="Kreditka" data-project-heading="T-Bank">
-            <div class="portfolio-project__copy">
-              <h2 class="portfolio-section-title">T-Bank</h2>
-            <p class="portfolio-project__description">
-              In 2023–25 I worked on Kreditka. <span class="portfolio-no-break">A&nbsp;side-project</span> for one of the biggest <span class="portfolio-no-break">Russian&nbsp;banks</span> —
-              <a class="portfolio-tbank-mention" href="https://www.tbank-online.com/" target="_blank" rel="noopener noreferrer">
-                T-Bank
-              </a>
-            </p>
+          <article class="portfolio-project" data-portfolio-project data-project-code="2026" data-project-company="MV" data-project-title="Papkich" data-project-heading="M.Video">
+            <div class="portfolio-case-video ids__rounded" data-case-video>
+              <video id="papkich-promo-reel" src="images/portfolio/video/papkich-promo.mp4?v=dec06-update" poster="images/portfolio/video/papkich-promo.jpg?v=dec06-update" muted loop playsinline preload="none" aria-label="Papkich promo"></video>
+              <button type="button" class="portfolio-case-video__toggle" data-video-toggle hidden
+                aria-label="Play video" aria-controls="papkich-promo-reel">
+                <span class="portfolio-case-video__glyph" aria-hidden="true">
+                  <svg class="portfolio-case-video__play" width="32" height="32" viewBox="0 0 32 32">
+                    <path d="M10 5.8a1.5 1.5 0 0 0-2.3 1.3v17.8a1.5 1.5 0 0 0 2.3 1.3l15.7-8.9a1.5 1.5 0 0 0 0-2.6Z" fill="currentColor"/>
+                  </svg>
+                  <svg class="portfolio-case-video__pause" width="32" height="32" viewBox="0 0 32 32">
+                    <rect x="8" y="6" width="5.5" height="20" rx="1.4" fill="currentColor"/>
+                    <rect x="18.5" y="6" width="5.5" height="20" rx="1.4" fill="currentColor"/>
+                  </svg>
+                </span>
+              </button>
             </div>
-            <ids-gen-cover palette="cobalt-teal" seed-a="8" seed-b="52" role="img" aria-label="Генеративная обложка проекта Kreditka"></ids-gen-cover>
+            <p class="portfolio-project__description" lang="en">Papkich — an AI assistant for sellers on&nbsp;the <a href="https://www.mvideo.ru/" target="_blank" rel="noopener noreferrer">M.Video</a> marketplace</p>
           </article>
         </section>
       </div>
     </main>
-
-    <div class="portfolio-scroll-hint" aria-hidden="true" data-scroll-hint>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 5v14M5 12l7 7 7-7" />
-      </svg>
-    </div>
 
     <button class="ids__button ids__rounded portfolio-back-to-top" type="button" aria-label="Back to first screen" data-back-to-top hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -153,9 +200,17 @@
       </svg>
     </button>
 
-    <script src="js/gen-cover.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
-    <script src="js/layout-sample.js?v=brand-highlights"></script>
+    <script src="js/portfolio-video.js?v=video-tap" defer></script>
+    <script>
+      if (new URLSearchParams(location.search).get("portrait") === "pixels") {
+        document.querySelector("[data-portrait-scroll]").dataset.portraitStyle = "pixels";
+      }
+    </script>
+    <script src="js/portrait-warp.js?v=color-photo"></script>
+    <script type="module" src="js/portrait-scroll.js?v=right-lead-end"></script>
+    <script type="module" src="js/layout-sample.js?v=contact-click"></script>
+    <script type="module" src="js/portfolio-mixtape.js?v=lean-return-delay"></script>
+    <script type="module" src="js/portfolio-cable.js?v=right-lead-end"></script>
+    <script type="module" src="js/portfolio-badges.js?v=logo-links"></script>
   </body>
 </html>

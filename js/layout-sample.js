@@ -1,9 +1,39 @@
+import {playPortfolioSound} from "./portfolio-sfx.js";
+
+const contacts = document.querySelector("[data-contact-disclosure]");
+if (contacts) {
+  const trigger = contacts.querySelector(".portfolio-contact-toggle");
+  const panel = contacts.querySelector(".portfolio-contact-panel");
+  const isOpen = () => trigger.getAttribute("aria-expanded") === "true";
+  const setOpen = (open) => {
+    trigger.setAttribute("aria-expanded", String(open));
+    contacts.toggleAttribute("data-open", open);
+    panel.inert = !open;
+  };
+  trigger.addEventListener("click", () => setOpen(!isOpen()));
+  contacts.addEventListener("focusout", (event) => {
+    if (isOpen() && event.relatedTarget && !contacts.contains(event.relatedTarget)) setOpen(false);
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (isOpen() && !contacts.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !isOpen()) return;
+    if (contacts.contains(document.activeElement)) {
+      event.preventDefault();
+      trigger.focus({preventScroll:true});
+    }
+    setOpen(false);
+  });
+}
+
 const copyResetTimers = new WeakMap();
 
 document.querySelectorAll("[data-copy-email]").forEach((button) => {
   button.addEventListener("click", async () => {
     const email = button.dataset.copyEmail;
     if (!email) return;
+    playPortfolioSound("copy");
 
     let copied = false;
     try {
@@ -34,92 +64,27 @@ document.querySelectorAll("[data-copy-email]").forEach((button) => {
   });
 });
 
-const portfolioHeading = document.querySelector("[data-portfolio-heading]");
-const portfolioDescription = document.querySelector("[data-portfolio-description]");
 const portfolioProjects = [...document.querySelectorAll("[data-portfolio-project]")];
-
-if (portfolioDescription && portfolioProjects.length) {
-  const gsap = window.gsap;
-  const splitTextPlugin = window.SplitText;
-  if (gsap && splitTextPlugin) gsap.registerPlugin(splitTextPlugin);
-
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let activeProject = -1;
-  let updateScheduled = false;
-  let descriptionSplit;
-
-  const renderDescription = (project, animate) => {
-    descriptionSplit?.revert();
-    descriptionSplit = undefined;
-    const source = project.querySelector(".portfolio-project__description");
-    if (!source) return;
-    if (portfolioHeading) portfolioHeading.textContent = project.dataset.projectHeading;
-
-    portfolioDescription.replaceChildren(
-      ...[...source.childNodes].map((node) => node.cloneNode(true)),
-    );
-
-    if (!animate || !gsap || !splitTextPlugin || prefersReducedMotion.matches) return;
-
-    if (portfolioHeading) {
-      gsap.killTweensOf(portfolioHeading);
-      gsap.fromTo(portfolioHeading,
-        { autoAlpha: 0, y: 4 },
-        { duration: 0.35, autoAlpha: 1, y: 0, ease: "power2.out", clearProps: "transform,visibility,opacity" },
-      );
-    }
-
-    descriptionSplit = splitTextPlugin.create(portfolioDescription, {
-      type: "words",
-      tag: "span",
-      ignore: ".portfolio-mvideo-link, .portfolio-tbank-mention, .portfolio-no-break",
+if (portfolioProjects.length) {
+  let activeCase = -1;
+  let frame = 0;
+  const updateActiveCase = () => {
+    frame = 0;
+    let index = 0;
+    portfolioProjects.forEach((project, i) => {
+      if (project.getBoundingClientRect().top <= window.innerHeight / 2) index = i;
     });
-
-    gsap.from(portfolioDescription.children, {
-      duration: 0.35,
-      autoAlpha: 0,
-      y: 8,
-      stagger: 0.025,
-      ease: "power2.out",
-      clearProps: "transform,visibility,opacity",
-    });
+    if (index === activeCase) return;
+    activeCase = index;
+    document.documentElement.dataset.portfolioCase = String(index);
+    window.dispatchEvent(new CustomEvent("portfolio:case-change", { detail: { index } }));
   };
-
-  renderDescription(portfolioProjects[0], false);
-  activeProject = 0;
-
-  const updatePortfolioDescription = () => {
-    updateScheduled = false;
-
-    const threshold = window.innerHeight / 2;
-    let visibleProject = 0;
-    portfolioProjects.forEach((project, index) => {
-      if (project.getBoundingClientRect().top <= threshold) visibleProject = index;
-    });
-
-    const brand = { MV: "mvideo", TB: "tbank" }[portfolioProjects[visibleProject].dataset.projectCompany];
-    document.querySelectorAll("[data-experience-brand]").forEach((item) => {
-      item.classList.toggle("is-active", item.dataset.experienceBrand === brand);
-    });
-
-    const isDesktop = window.matchMedia("(width >= 720px)").matches;
-    const nextProject = isDesktop ? visibleProject : 0;
-
-    if (nextProject === activeProject) return;
-    activeProject = nextProject;
-
-    renderDescription(portfolioProjects[activeProject], isDesktop);
+  const scheduleActiveCase = () => {
+    if (!frame) frame = window.requestAnimationFrame(updateActiveCase);
   };
-
-  const scheduleDescriptionUpdate = () => {
-    if (updateScheduled) return;
-    updateScheduled = true;
-    window.requestAnimationFrame(updatePortfolioDescription);
-  };
-
-  window.addEventListener("scroll", scheduleDescriptionUpdate, { passive: true });
-  window.addEventListener("resize", scheduleDescriptionUpdate);
-  updatePortfolioDescription();
+  window.addEventListener("scroll", scheduleActiveCase, { passive: true });
+  window.addEventListener("resize", scheduleActiveCase);
+  updateActiveCase();
 }
 
 const backToTopButton = document.querySelector("[data-back-to-top]");
@@ -141,13 +106,4 @@ if (backToTopButton && portfolioProfile) {
   window.addEventListener("scroll", updateBackToTop, { passive: true });
   window.addEventListener("resize", updateBackToTop);
   updateBackToTop();
-}
-
-const portfolioScrollHint = document.querySelector("[data-scroll-hint]");
-if (portfolioScrollHint) {
-  const updateScrollHint = () => {
-    portfolioScrollHint.classList.toggle("is-hidden", window.scrollY > 24);
-  };
-  window.addEventListener("scroll", updateScrollHint, { passive: true });
-  updateScrollHint();
 }
