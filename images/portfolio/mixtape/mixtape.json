@@ -1,11 +1,11 @@
 {
   "month": "Dec 2026",
-  "demo": true,
+  "demo": false,
   "tracks": [
     {
       "title": "Runaway Runaway",
       "artist": "Mars Argo",
-      "audio": "demo-01.m4a",
+      "audio": "local-tracks-dec08/01-runaway-runaway.mp3",
       "loop": false,
       "cover": "cassette-01-front-white-dec08.png",
       "coverLayout": "windowed",
@@ -14,7 +14,7 @@
     {
       "title": "Give My Heart",
       "artist": "Junior Varsity",
-      "audio": "demo-02.m4a",
+      "audio": "local-tracks-dec08/02-give-my-heart.m4a",
       "cover": "cassette-02-front-dec08.png",
       "spine": "cassette-02-spine-dec08.png",
       "coverLayout": "windowed"
@@ -22,7 +22,7 @@
     {
       "title": "Ua-a-a!",
       "artist": "Cheese People",
-      "audio": "demo-03.m4a",
+      "audio": "local-tracks-dec08/03-ua-a-a.m4a",
       "cover": "cassette-03-front-dec08.png",
       "spine": "cassette-03-spine-dec08.png",
       "coverLayout": "windowed"
@@ -30,7 +30,7 @@
     {
       "title": "Deep",
       "artist": "Sergey Starostin & Mario Kaldararu",
-      "audio": "demo-04.m4a",
+      "audio": "local-tracks-dec08/04-deep.mp3",
       "cover": "cassette-04-front-dec08.png",
       "spine": "cassette-04-spine-dec08.png",
       "coverLayout": "windowed"
@@ -38,7 +38,7 @@
     {
       "title": "Nightjar",
       "artist": "Cosmo Sheldrake",
-      "audio": "demo-05.m4a",
+      "audio": "local-tracks-dec08/05-nightjar.m4a",
       "cover": "cassette-05-front-dec08.png",
       "spine": "cassette-05-spine-dec08.png",
       "coverLayout": "windowed"
