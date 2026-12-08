@@ -15,26 +15,73 @@ function initBadges(box) {
   let next = 0, launchAt = .32, accumulator = 0;
   let bodies = [];
   let pointerHeld = null, keyboardHeld = null;
+  let gesture = null, ignoreHover = null, blockedClick = null;
+  const getHeld = () => gesture?.body.el ?? pointerHeld ?? keyboardHeld;
   function markHeld() {
-    const held = pointerHeld ?? keyboardHeld;
+    const held = getHeld();
     for (const b of bodies) b.el.toggleAttribute('data-pinned', b.el === held);
   }
-  const isHeld = b => b.el === (pointerHeld ?? keyboardHeld);
+  const isHeld = b => b.el === getHeld();
+  function finishGesture(event, cancelled = false) {
+    const g = gesture;
+    if (!g || (event && event.pointerId !== g.id)) return;
+    gesture = null;
+    if (g.dragging) {
+      g.body.el.removeAttribute('data-dragging');
+      if (g.target.hasPointerCapture(g.id)) g.target.releasePointerCapture(g.id);
+      const age = performance.now() - g.sampleTime;
+      const [vx,vy] = speedLimit(g.vx,g.vy,410);
+      // Let a held badge stop if the pointer came to rest before release.
+      const carry = cancelled ? 0 : Math.max(0,1-Math.max(0,age-55)/100);
+      const flung = carry*Math.hypot(vx,vy) >= 10;
+      g.body.vx = flung ? carry*vx : g.oldVx*.6;
+      g.body.vy = flung ? carry*vy : g.oldVy*.6;
+      if (!cancelled) {
+        blockedClick = g.target;
+        if (g.kind !== 'touch') ignoreHover = g.body.el;
+      }
+      if (pointerHeld === g.body.el) pointerHeld = null;
+    }
+    markHeld();
+  }
+  function speedLimit(x,y,max) {
+    const length = Math.hypot(x,y);
+    const scale = length > max ? max/length : 1;
+    return [x*scale,y*scale];
+  }
   for (const item of items) {
     const target = item.matches('[data-badge-hover]') ? item : item.querySelector('[data-badge-hover]');
     if (!target) continue;
     target.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'touch') return;
+      if (event.pointerType === 'touch' || ignoreHover === item) return;
       pointerHeld = item;
       markHeld();
     });
-    const release = () => {
+    target.addEventListener('pointerleave', () => {
+      if (ignoreHover === item) ignoreHover = null;
       if (pointerHeld !== item) return;
       pointerHeld = null;
       markHeld();
-    };
-    target.addEventListener('pointerleave', release);
-    target.addEventListener('pointercancel', release);
+    });
+    target.addEventListener('dragstart', event => event.preventDefault());
+    target.addEventListener('pointerdown', event => {
+      blockedClick = null;
+      if (!event.isPrimary || event.button !== 0 || !active || gesture ||
+          event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const body = bodies.find(b => b.el === item && b.launched);
+      if (!body) return;
+      const rect = box.getBoundingClientRect();
+      gesture = {
+        body,target, id:event.pointerId, kind:event.pointerType,
+        x:event.clientX, y:event.clientY, ox:body.x+rect.left-event.clientX, oy:body.y+rect.top-event.clientY,
+        pX:event.clientX, pY:event.clientY, sampleTime:performance.now(),
+        oldVx:body.vx, oldVy:body.vy, vx:0, vy:0, dragVx:0, dragVy:0, dragging:false
+      };
+      markHeld();
+    });
+    target.addEventListener('lostpointercapture', event => {
+      if (event.target === target) finishGesture(event,true);
+    });
     target.addEventListener('focus', () => {
       if (!target.matches(':focus-visible')) return;
       keyboardHeld = item;
@@ -46,8 +93,43 @@ function initBadges(box) {
       markHeld();
     });
   }
+  box.addEventListener('click', event => {
+    if (!blockedClick || event.detail === 0 || !blockedClick.contains(event.target)) return;
+    blockedClick = null;
+    event.preventDefault();
+    event.stopPropagation();
+  },true);
+  window.addEventListener('pointermove', event => {
+    const g = gesture;
+    if (!g || event.pointerId !== g.id) return;
+    if (!g.dragging) {
+      const threshold = g.kind === 'touch' ? 8 : 5;
+      if (Math.hypot(event.clientX-g.x,event.clientY-g.y) < threshold) return;
+      g.dragging = true;
+      g.body.inBox = true;
+      g.body.el.setAttribute('data-dragging','');
+      g.target.setPointerCapture(g.id);
+    }
+    const t = performance.now();
+    let elapsed = t-g.sampleTime;
+    if (elapsed >= 4) {
+      // Keep a little velocity history so a single noisy event cannot dominate.
+      const decay = Math.exp(-elapsed/32);
+      elapsed = Math.max(8,elapsed);
+      g.vx = g.vx*decay + (1-decay)*(event.clientX-g.pX)*1000/elapsed;
+      g.vy = g.vy*decay + (1-decay)*(event.clientY-g.pY)*1000/elapsed;
+      g.sampleTime = t;
+      g.pX = event.clientX;
+      g.pY = event.clientY;
+    }
+    g.x = event.clientX;
+    g.y = event.clientY;
+  },{passive:true});
+  window.addEventListener('pointerup', event => finishGesture(event));
+  window.addEventListener('pointercancel', event => finishGesture(event,true));
   window.addEventListener('blur', () => {
-    pointerHeld = null;
+    finishGesture(null,true);
+    pointerHeld = ignoreHover = null;
     markHeld();
   });
   function measure() {
@@ -76,6 +158,7 @@ function initBadges(box) {
     last = 0;
   }
   function setup() {
+    finishGesture(null,true);
     stop();
     active = !reduced.matches;
     box.toggleAttribute('data-floating', active);
@@ -293,7 +376,7 @@ function initBadges(box) {
         depth=Math.min(positive,negative); nx=x*sign; ny=y*sign;
       }
     }
-    // A held logo behaves like a fixed obstacle without losing its saved velocity.
+    // A grabbed logo pushes other bodies, but collisions cannot dislodge the pointer.
     const pa = isHeld(a), pb = isHeld(b);
     const ia = pa ? 0 : 1/a.mass, ib = pb ? 0 : 1/b.mass;
     if (ia+ib === 0) return;
@@ -301,14 +384,30 @@ function initBadges(box) {
     depth = Math.min(.7,Math.max(0,depth-.15)*.64);
     a.x -= nx*depth*share; a.y -= ny*depth*share;
     b.x += nx*depth*(1-share); b.y += ny*depth*(1-share);
-    const closing = ((pb ? 0 : b.vx)-(pa ? 0 : a.vx))*nx
-                  + ((pb ? 0 : b.vy)-(pa ? 0 : a.vy))*ny;
+    const drag = gesture?.dragging ? gesture : null;
+    const aVx = pa ? (drag?.body === a ? drag.dragVx : 0) : a.vx;
+    const aVy = pa ? (drag?.body === a ? drag.dragVy : 0) : a.vy;
+    const bVx = pb ? (drag?.body === b ? drag.dragVx : 0) : b.vx;
+    const bVy = pb ? (drag?.body === b ? drag.dragVy : 0) : b.vy;
+    const closing = (bVx-aVx)*nx+(bVy-aVy)*ny;
     if (closing >= 0) return;
     const j = -1.88*closing/(ia+ib);
     a.vx -= j*ia*nx; a.vy -= j*ia*ny;
     b.vx += j*ib*nx; b.vy += j*ib*ny;
   }
-  function advance(dt) {
+  function advance(dt, dragRect) {
+    // Move the held logo in the same time steps as other bodies so it can
+    // push them without skipping over them between pointer events.
+    const g = gesture;
+    if (dragRect && g?.dragging) {
+      const b = g.body, x = b.x, y = b.y;
+      const [dx,dy] = speedLimit(g.x-dragRect.left+g.ox-x,g.y-dragRect.top+g.oy-y,780*dt);
+      b.x += dx;
+      b.y += dy;
+      wall(b,false);
+      g.dragVx = (b.x-x)/dt;
+      g.dragVy = (b.y-y)/dt;
+    }
     time += dt;
     if (next < bodies.length && time >= launchAt) {
       if (launch(bodies[next])) { next++; launchAt = time + random(.48,.73); }
@@ -347,7 +446,8 @@ function initBadges(box) {
     req = 0;
     accumulator += last ? Math.min((now-last)/1000, .05) : 0;
     last = now;
-    while (accumulator >= tick) { advance(tick); accumulator -= tick; }
+    const dragRect = gesture?.dragging ? box.getBoundingClientRect() : null;
+    while (accumulator >= tick) { advance(tick,dragRect); accumulator -= tick; }
     for(let i=0;i<next;i++) paint(bodies[i]);
     queue();
   }

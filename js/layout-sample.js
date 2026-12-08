@@ -1,5 +1,19 @@
 import {playPortfolioSound} from "./portfolio-sfx.js";
 
+// Center the intro itself, rather than reserving a full screen before the work.
+const mobileIntro = document.querySelector(".portfolio-profile");
+if (mobileIntro) {
+  const layout = mobileIntro.closest(".portfolio-layout");
+  const mobile = matchMedia("(width < 720px)");
+  const positionIntro = () => {
+    if (mobile.matches) layout.style.setProperty("--portfolio-mobile-intro-height", `${mobileIntro.getBoundingClientRect().height}px`);
+    else layout.style.removeProperty("--portfolio-mobile-intro-height");
+  };
+  new ResizeObserver(positionIntro).observe(mobileIntro);
+  mobile.addEventListener("change", positionIntro);
+  positionIntro();
+}
+
 const contacts = document.querySelector("[data-contact-disclosure]");
 if (contacts) {
   const trigger = contacts.querySelector(".portfolio-contact-toggle");
@@ -85,25 +99,4 @@ if (portfolioProjects.length) {
   window.addEventListener("scroll", scheduleActiveCase, { passive: true });
   window.addEventListener("resize", scheduleActiveCase);
   updateActiveCase();
-}
-
-const backToTopButton = document.querySelector("[data-back-to-top]");
-const portfolioProfile = document.querySelector(".left-column");
-
-if (backToTopButton && portfolioProfile) {
-  const mobileLayout = window.matchMedia("(width < 720px)");
-  const updateBackToTop = () => {
-    backToTopButton.hidden = !mobileLayout.matches ||
-      portfolioProfile.getBoundingClientRect().bottom > window.innerHeight / 2;
-  };
-
-  backToTopButton.addEventListener("click", () => {
-    window.scrollTo({
-      top: 0,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-    });
-  });
-  window.addEventListener("scroll", updateBackToTop, { passive: true });
-  window.addEventListener("resize", updateBackToTop);
-  updateBackToTop();
 }

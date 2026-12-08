@@ -181,7 +181,7 @@ body.portfolio-page {
 }
 
 @media (hover: hover) {
-  .ids.portfolio-page :is(.portfolio-contact-toggle, .portfolio-back-to-top:not([hidden])):enabled:hover {
+  .ids.portfolio-page .portfolio-contact-toggle:enabled:hover {
     box-shadow: inset 0 0 0 40px color-mix(in srgb, var(--portfolio-paper) var(--portfolio-hover-alpha), transparent);
   }
 }
@@ -322,10 +322,14 @@ body.portfolio-page {
 
 @media (width < 720px) {
   .ids__wrapper.portfolio-layout {
+    /* A mobile dock is fixed to the viewport, not the grid container. */
+    container-type: normal;
     padding: 0;
   }
 
   .portfolio-layout {
+    --portfolio-mobile-dock-padding: 12px;
+    --portfolio-mobile-dock-height: calc(var(--portfolio-contact-height) + 2 * var(--portfolio-mobile-dock-padding) + env(safe-area-inset-bottom, 0px));
     grid-template-columns: minmax(0, 1fr);
     row-gap: 32px;
   }
@@ -334,22 +338,71 @@ body.portfolio-page {
     padding-block-end: 0;
   }
 
-  .portfolio-page .left-column > :is(.mixtape, .portfolio-headphone-cable) {
-    display: none;
+  .portfolio-page .left-column > .mixtape,
+  .portfolio-page .portfolio-headphone-cable {
+    display: none !important;
+  }
+
+  .portfolio-intro-copy {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .portfolio-visuals {
-    padding: 0 0 calc(48px + env(safe-area-inset-bottom, 0px));
+    padding: 0 0 calc(var(--portfolio-mobile-dock-height) + 16px);
   }
 
   .left-column {
+    box-sizing: border-box;
     position: static;
     width: var(--portfolio-sidebar-width);
     max-width: 100%;
     height: auto;
     min-height: 0;
     margin-inline: auto;
-    padding: calc(32px + env(safe-area-inset-top, 0px)) 0 0;
+    --portfolio-intro-half-height: calc(var(--portfolio-mobile-intro-height, 238px) / 2);
+    padding-block: max(24px, env(safe-area-inset-top, 0px), calc(50vh - var(--portfolio-intro-half-height))) 0;
+    padding-block-start: max(24px, env(safe-area-inset-top, 0px), calc(50svh - var(--portfolio-intro-half-height)));
+  }
+
+  .portfolio-profile > .portfolio-contact-space { display: none; }
+
+  .portfolio-contacts,
+  .portfolio-contacts[data-open] {
+    position: fixed;
+    z-index: 12001;
+    inset: auto env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+    width: auto;
+    padding-block: var(--portfolio-mobile-dock-padding)
+      calc(var(--portfolio-mobile-dock-padding) + env(safe-area-inset-bottom, 0px));
+    padding-inline: var(--portfolio-mobile-dock-padding);
+    --portfolio-mobile-dock-radius: calc(var(--portfolio-intro-radius) + var(--portfolio-mobile-dock-padding));
+    border-radius: var(--portfolio-mobile-dock-radius) var(--portfolio-mobile-dock-radius) 0 0;
+    corner-shape: squircle;
+    background: var(--portfolio-paper);
+    box-shadow: 0 -2px 16px rgb(2 2 2 / .07);
+  }
+
+  .portfolio-contacts__surface {
+    position: relative;
+  }
+
+  .portfolio-contact-panel {
+    position: absolute;
+    inset: auto 0 calc(100% + var(--portfolio-contact-menu-gap));
+    padding-block-start: 0;
+    max-height: calc(100dvh - var(--portfolio-mobile-dock-height) - env(safe-area-inset-top, 0px) - 12px);
+  }
+
+  .portfolio-contact-panel__clip { transform: translateY(5px); }
+  .ids .portfolio-contact-links {
+    max-height: inherit;
+    overflow: auto;
+  }
+  .portfolio-contact-panel__clip { max-height: inherit; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portfolio-contact-panel__clip { transform: none; }
   }
 }
 
@@ -362,33 +415,6 @@ body.portfolio-page {
 .ids.portfolio-page a,
 .ids.portfolio-page .portfolio-copy-email {
   text-decoration: none;
-}
-
-.portfolio-back-to-top,
-.portfolio-back-to-top[hidden] {
-  display: none;
-}
-
-@media (width < 720px) {
-  .portfolio-back-to-top:not([hidden]) {
-    --ids__radius: 12px;
-    position: fixed;
-    z-index: 10;
-    right: calc(16px + env(safe-area-inset-right, 0px));
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    display: inline-flex;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    color: var(--ids__background);
-    background: var(--ids__text);
-  }
-
-  .portfolio-back-to-top svg {
-    display: block;
-    width: 20px;
-    height: 20px;
-  }
 }
 
 .ids :is(.portfolio-description a, .portfolio-project__description a):is(:hover, :focus-visible) {

@@ -1,6 +1,7 @@
 import * as T from "./lib/three/three.module.js";
 import {createHangingCable} from "./hanging-cable.js?v=quicker-wire";
 
+const desktop=matchMedia("(min-width: 720px)");
 const column=document.querySelector(".left-column");
 const portrait=column?.querySelector(".portfolio-avatar-frame");
 const jack=column?.querySelector("[data-cable-jack]");
@@ -134,10 +135,15 @@ function mountCable() {
 
   function measure() {
     const box=column.getBoundingClientRect(),photo=portrait.getBoundingClientRect(),plug=jack.getBoundingClientRect();
-    active=box.width>0&&plug.height>0&&plug.top>photo.bottom+24;
+    active=desktop.matches&&box.width>0&&plug.height>0&&plug.top>photo.bottom+24;
     surface.toggleAttribute("hidden",!active);
     fittings.toggleAttribute("hidden",!active);
-    if (!active) return;
+    if (!active) {
+      if(frame!==undefined) cancelAnimationFrame(frame);
+      frame=undefined;
+      pointer=undefined;
+      return;
+    }
     portraitLeft=photo.left-box.left+leftBleed;
     portraitWidth=photo.width;
     restX=portraitLeft+portraitWidth*.48;
@@ -431,6 +437,7 @@ function mountCable() {
   }).observe(column);
   const resize=new ResizeObserver(measure);
   [column,portrait,deck,...textRows].forEach(el=>resize.observe(el));
+  desktop.addEventListener("change",measure);
   motion.addEventListener("change",measure);
   document.addEventListener("visibilitychange",measure);
   window.addEventListener("resize",measure,{passive:true});

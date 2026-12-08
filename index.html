@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <title>yiagrisha</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon-material-newspaper.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="stylesheet" href="css/tokens/palette.css?v=black-hover" />
     <link rel="stylesheet" href="css/tokens/colors.css?v=black-hover" />
     <link rel="stylesheet" href="css/reset.css" />
@@ -14,9 +14,9 @@
     <link rel="stylesheet" href="css/components/ids.css" />
     <link rel="stylesheet" href="css/components/button.css" />
     <link rel="stylesheet" href="css/components/list-menu.css?v=contact-clearance" />
-    <link rel="stylesheet" href="css/layout-sample.css?v=project-caption-medium" />
+    <link rel="stylesheet" href="css/layout-sample.css?v=mobile-dock" />
     <link rel="stylesheet" href="css/portfolio-mixtape.css?v=equal-squircle-24" />
-    <link rel="stylesheet" href="css/portfolio-badges.css?v=logo-links" />
+    <link rel="stylesheet" href="css/portfolio-badges.css?v=fling" />
   </head>
 
   <body class="ids portfolio-page">
@@ -195,15 +195,9 @@
       </div>
     </main>
 
-    <button class="ids__button ids__rounded portfolio-back-to-top" type="button" aria-label="Back to first screen" data-back-to-top hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 19V5M5 12l7-7 7 7" />
-      </svg>
-    </button>
-
     <script src="js/portfolio-video.js?v=video-tap" defer></script>
     <script type="module" src="js/portrait-scroll.js?v=pages-dec08"></script>
-    <script type="module" src="js/layout-sample.js?v=contact-click"></script>
+    <script type="module" src="js/layout-sample.js?v=mobile-dock"></script>
     <script type="module">
       const desktopShelf = matchMedia("(min-width: 720px)");
       let shelfLoaded = false;
@@ -211,7 +205,7 @@
         if (desktopShelf.matches && !shelfLoaded) {
           shelfLoaded = true;
           import("./js/portfolio-mixtape.js?v=pages-dec08");
-          import("./js/portfolio-cable.js?v=rounded-jack");
+          import("./js/portfolio-cable.js?v=desktop-only");
         } else if (!desktopShelf.matches && shelfLoaded) {
           document.querySelector("[data-tape-audio]")?.pause();
         }
@@ -219,6 +213,6 @@
       syncShelf();
       desktopShelf.addEventListener("change", syncShelf);
     </script>
-    <script type="module" src="js/portfolio-badges.js?v=logo-links"></script>
+    <script type="module" src="js/portfolio-badges.js?v=fling"></script>
   </body>
 </html>
