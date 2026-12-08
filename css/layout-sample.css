@@ -322,14 +322,16 @@ body.portfolio-page {
 
 @media (width < 720px) {
   .ids__wrapper.portfolio-layout {
-    /* A mobile dock is fixed to the viewport, not the grid container. */
     container-type: normal;
     padding: 0;
   }
 
-  .portfolio-layout {
+  body.portfolio-page {
     --portfolio-mobile-dock-padding: 12px;
     --portfolio-mobile-dock-height: calc(var(--portfolio-contact-height) + 2 * var(--portfolio-mobile-dock-padding) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .portfolio-layout {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 32px;
   }

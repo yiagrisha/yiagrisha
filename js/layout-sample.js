@@ -16,6 +16,17 @@ if (mobileIntro) {
 
 const contacts = document.querySelector("[data-contact-disclosure]");
 if (contacts) {
+  const desktopParent = contacts.parentElement;
+  const desktopNext = contacts.nextSibling;
+  const mobile = matchMedia("(width < 720px)");
+  const placeContacts = () => {
+    // Paint the fixed dock at page level, outside the sidebar stacking context.
+    if (mobile.matches) document.body.append(contacts);
+    else desktopParent.insertBefore(contacts, desktopNext);
+  };
+  placeContacts();
+  mobile.addEventListener("change", placeContacts);
+
   const trigger = contacts.querySelector(".portfolio-contact-toggle");
   const panel = contacts.querySelector(".portfolio-contact-panel");
   const isOpen = () => trigger.getAttribute("aria-expanded") === "true";
