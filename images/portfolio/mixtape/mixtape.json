@@ -3,30 +3,45 @@
   "demo": true,
   "tracks": [
     {
-      "title": "Side A",
-      "artist": "Demo · 01",
+      "title": "Runaway Runaway",
+      "artist": "Mars Argo",
       "audio": "demo-01.m4a",
-      "loop": false
+      "loop": false,
+      "cover": "cassette-01-front-white-dec08.png",
+      "coverLayout": "windowed",
+      "spine": "cassette-01-spine-dec08.png"
     },
     {
-      "title": "Night Bus",
-      "artist": "Demo · 02",
-      "audio": "demo-02.m4a"
+      "title": "Give My Heart",
+      "artist": "Junior Varsity",
+      "audio": "demo-02.m4a",
+      "cover": "cassette-02-front-dec08.png",
+      "spine": "cassette-02-spine-dec08.png",
+      "coverLayout": "windowed"
     },
     {
-      "title": "Daylight",
-      "artist": "Demo · 03",
-      "audio": "demo-03.m4a"
+      "title": "Ua-a-a!",
+      "artist": "Cheese People",
+      "audio": "demo-03.m4a",
+      "cover": "cassette-03-front-dec08.png",
+      "spine": "cassette-03-spine-dec08.png",
+      "coverLayout": "windowed"
     },
     {
-      "title": "In Between",
-      "artist": "Demo · 04",
-      "audio": "demo-04.m4a"
+      "title": "Deep",
+      "artist": "Sergey Starostin & Mario Kaldararu",
+      "audio": "demo-04.m4a",
+      "cover": "cassette-04-front-dec08.png",
+      "spine": "cassette-04-spine-dec08.png",
+      "coverLayout": "windowed"
     },
     {
-      "title": "After Hours",
-      "artist": "Demo · 05",
-      "audio": "demo-05.m4a"
+      "title": "Nightjar",
+      "artist": "Cosmo Sheldrake",
+      "audio": "demo-05.m4a",
+      "cover": "cassette-05-front-dec08.png",
+      "spine": "cassette-05-spine-dec08.png",
+      "coverLayout": "windowed"
     }
   ]
 }

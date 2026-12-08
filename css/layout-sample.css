@@ -116,6 +116,14 @@ body.portfolio-page {
   line-height: var(--portfolio-body-line);
 }
 
+/* Soften only the background showing through the intro, not the type. */
+.portfolio-intro-copy {
+  display: flex;
+  flex-direction: column;
+  -webkit-backdrop-filter: blur(1.2px);
+  backdrop-filter: blur(1.2px);
+}
+
 .ids .portfolio-copy-paragraph {
   margin: 0;
   padding: 0;
@@ -322,6 +330,14 @@ body.portfolio-page {
     row-gap: 32px;
   }
 
+  .portfolio-profile {
+    padding-block-end: 0;
+  }
+
+  .portfolio-page .left-column > :is(.mixtape, .portfolio-headphone-cable) {
+    display: none;
+  }
+
   .portfolio-visuals {
     padding: 0 0 calc(48px + env(safe-area-inset-bottom, 0px));
   }
@@ -338,7 +354,7 @@ body.portfolio-page {
 }
 
 /* Tight spacing between section labels and their content. */
-.portfolio-profile > .portfolio-section-title + .ids__space {
+.portfolio-intro-copy > .portfolio-section-title + .ids__space {
   height: 4px;
 }
 
@@ -380,9 +396,14 @@ body.portfolio-page {
 }
 
 /* Left column dimensions and rhythm from the Paper reference. */
-.ids .portfolio-profile > .portfolio-section-title {
+.ids .portfolio-intro-copy > .portfolio-section-title {
   padding: 0;
-  font-weight: 400;
+  font-weight: 500;
+}
+
+.ids .portfolio-intro-copy > .portfolio-description,
+.ids .portfolio-project__description {
+  font-weight: 500;
 }
 
 .portfolio-heading-cross {
@@ -399,14 +420,14 @@ body.portfolio-page {
   height: 32px;
 }
 
-/* Inset the sticky sidebar by 16px from both edges of the first video. */
+/* Align the sticky sidebar with the first video edges. */
 @media (width >= 720px) {
   .left-column {
     justify-content: flex-start;
     gap: 16px;
     height: auto;
     min-block-size: max(100dvh, var(--portfolio-video-size));
-    padding-block: calc(var(--portfolio-video-inset) + 16px);
+    padding-block: var(--portfolio-video-inset);
   }
 }
 
@@ -473,7 +494,7 @@ body.portfolio-page {
 
 /* Reuse the design system's squircle (with its SVG mask fallback). */
 .portfolio-case-video.ids__rounded {
-  --ids__radius: var(--portfolio-media-radius);
+  --ids__radius: var(--portfolio-intro-radius);
   position: relative;
   display: block;
   flex: 0 0 auto;

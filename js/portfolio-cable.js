@@ -177,15 +177,13 @@ function mountCable() {
 
   function render(time){
     const phase=motion.matches?0:time*.001,dy=y1-y0;
-    const slackX=x1-14,slackY=y1+15;
-    const stemX=x1-4.4;
+    const slackX=x1-14,slackY=y1-3;
     const initialRise=dy*.43;
     const stitchLength=Math.min(85,dy*.48);
     const lockedSeam=profile?.closeup;
-    // The plug's short strain relief holds an exposed bend beside the case.
-    // Only this little molded section keeps its shape; the cable above is free.
-    const ropeEndX=x1-10,ropeEndY=y1-5;
-    const bendX=x1-11,bendY=y1+5.5;
+    // Blend the moving cable into one rising curve from the jack.
+    // The last control point holds the direction at the socket, not a straight section.
+    const ropeEndX=x1-10,ropeEndY=y1-7;
     const ropeLength=lockedSeam?rope.update(x0,y0,ropeEndX,ropeEndY,time,motion.matches):0;
     const beforeEnd=lockedSeam?rope.sample(.995):null;
     const seamY=y0+photoOverlap;
@@ -208,15 +206,8 @@ function mountCable() {
         } else {
           const blend=(t-ropeSpan)/(1-ropeSpan);
           const dx=ropeEndX-beforeEnd[0],dy=ropeEndY-beforeEnd[1],d=Math.hypot(dx,dy)||1;
-          if(blend<=.53){
-            const u=blend/.53;
-            x=bezier(ropeEndX,ropeEndX+4.5*dx/d,bendX-5.5,bendX,u);
-            y=bezier(ropeEndY,ropeEndY+4.5*dy/d,bendY,bendY,u);
-          }else{
-            const u=(blend-.53)/.47;
-            x=bezier(bendX,bendX+4.8,x1-4.4,x1,u);
-            y=bezier(bendY,bendY,y1,y1,u);
-          }
+          x=bezier(ropeEndX,ropeEndX+7*dx/d,x1-10,x1,blend);
+          y=bezier(ropeEndY,clamp(ropeEndY+7*dy/d,ropeEndY,y1-2),y1,y1,blend);
           station=y0+ropeLength+12*blend;
         }
         restYs[i]=station;
@@ -234,13 +225,10 @@ function mountCable() {
         const distance=baseY-y0;
         const weight=Math.max(0,1-distance/stitchLength);
         baseX+=offset*smooth(weight)+slopeDelta*distance*weight**3;
-      } else if(t<=.945) {
-        const f=(t-.78)/.165;
-        baseX=bezier(slackX,slackX+3,stemX-5,stemX,f);
-        baseY=bezier(slackY,slackY,y1,y1,f);
       } else {
-        baseX=stemX+(x1-stemX)*(t-.945)/.055;
-        baseY=y1;
+        const f=(t-.78)/.22;
+        baseX=bezier(slackX,slackX+3,x1-9,x1,f);
+        baseY=bezier(slackY,slackY,y1,y1,f);
       }
       restYs[i]=baseY;
       const anchored=cableSlope===undefined?1:smooth((baseY-y0)/20);

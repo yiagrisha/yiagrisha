@@ -9,7 +9,7 @@ if (root) fetch(manifest, {cache:"no-cache"}).then((res) => {
   return res.json();
 }).then(mount).catch(console.warn);
 
-function mount({tracks}) {
+function mount({tracks,demo=false}) {
   const shelf = root.querySelector("[data-tape-shelf]");
   const deck = root.querySelector("[data-tape-deck]");
   const well = root.querySelector("[data-tape-well]");
@@ -42,7 +42,7 @@ function mount({tracks}) {
     const slot = document.createElement("button");
     slot.type = "button";
     slot.className = "mixtape-tape";
-    slot.setAttribute("aria-label", "Load " + track.title + " by " + track.artist);
+    slot.setAttribute("aria-label", "Load " + track.title + (track.artist ? " by " + track.artist : ""));
     const front = document.createElement("span");
     front.className = "mixtape-tape__fallback";
     front.setAttribute("aria-hidden","true");
@@ -89,7 +89,7 @@ function mount({tracks}) {
     const unavailable = error && (selection < 0 || selection === loaded);
     const track = tracks[selection];
     const label = unavailable ? "Audio unavailable" : track?.title ?? "";
-    const credit = track?.artist ?? "";
+    const credit = track ? (demo ? "Demo · " : "") + track.artist : "";
     if (title.textContent !== label) title.textContent = title.title = label;
     if (artist.textContent !== credit) artist.textContent = artist.title = credit;
     title.parentElement.toggleAttribute("data-error", unavailable);
@@ -701,6 +701,41 @@ async function mount3D({slots,tracks,well,deck,motion,scale,ejectDistance,entryG
     return texture;
   }
 
+  function transparentSticker(path, spine=false){
+    const canvas=document.createElement("canvas");
+    canvas.width=spine?648:864;
+    canvas.height=spine?80:399;
+    const g=canvas.getContext("2d");
+    const map=new T.CanvasTexture(canvas);
+    map.colorSpace=T.SRGBColorSpace;
+    map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+    const art=new Image();
+    art.onload=()=>{
+      if(spine && art.width*canvas.height!==art.height*canvas.width){
+        // Trim invisible padding on legacy artwork; exact-size templates keep their margins.
+        const source=document.createElement("canvas");
+        source.width=art.width;source.height=art.height;
+        const ctx=source.getContext("2d");
+        ctx.drawImage(art,0,0);
+        const pixels=ctx.getImageData(0,0,art.width,art.height).data;
+        let left=art.width,top=art.height,right=-1,bottom=-1;
+        for(let y=0;y<art.height;y++)for(let x=0;x<art.width;x++){
+          if(pixels[(y*art.width+x)*4+3]<12)continue;
+          left=Math.min(left,x);right=Math.max(right,x);
+          top=Math.min(top,y);bottom=Math.max(bottom,y);
+        }
+        if(right<left)return;
+        const w=right-left+1,h=bottom-top+1,k=Math.min(canvas.width/w,(canvas.height-4)/h);
+        g.drawImage(art,left,top,w,h,(canvas.width-w*k)/2,(canvas.height-h*k)/2,w*k,h*k);
+      }else{
+        g.drawImage(art,0,0,canvas.width,canvas.height);
+      }
+      map.needsUpdate=true;
+    };
+    art.src=new URL(path,assets);
+    return map;
+  }
+
   const spineYaw = Math.PI/2;
   const shelfScale = 730*scale;
   const tapeCSS=getComputedStyle(root);
@@ -764,11 +799,12 @@ async function mount3D({slots,tracks,well,deck,motion,scale,ejectDistance,entryG
     node.geometry.computeBoundingBox();
     node.geometry.computeBoundingSphere();
   });
-  let shelfSupports, faceDecal;
-  function conformLabel(body){
-    const stencil=new T.PlaneGeometry(.078,.013,26,5);
+  let shelfSupports, faceDecal, windowedDecal;
+  function conformLabel(body,windowed=false){
+    const stencil=windowed?new T.PlaneGeometry(.094,.0434,48,24):new T.PlaneGeometry(.078,.013,26,5);
     stencil.rotateX(-Math.PI/2);
-    stencil.translate(0,0,-.0205);
+    // The artwork’s transparent opening is below its centre; line it up with both reels.
+    stencil.translate(windowed ? .00075 : 0,0,windowed?-.00855:-.0205);
     const points=stencil.getAttribute("position");
     const ray=new T.Raycaster(), origin=new T.Vector3(), down=new T.Vector3(0,-1,0);
     const skin=[];
@@ -817,14 +853,21 @@ async function mount3D({slots,tracks,well,deck,motion,scale,ejectDistance,entryG
     const rim=new T.Mesh(rimGeo,skin);
     front.add(rim);
     if(track.cover){
-      if(!faceDecal)faceDecal=conformLabel(body);
-      const face=new T.Mesh(faceDecal,new T.MeshStandardMaterial({
-        map:labelTexture(track.cover,false),roughness:.84,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1
+      const windowed=track.coverLayout==="windowed";
+      if(windowed)windowedDecal??=conformLabel(body,true);
+      else faceDecal??=conformLabel(body);
+      const face=new T.Mesh(windowed?windowedDecal:faceDecal,new T.MeshStandardMaterial({
+        map:windowed?transparentSticker(track.cover):labelTexture(track.cover,false),
+        alphaTest:windowed ? .45 : 0,roughness:.84,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1
       }));
       front.add(face);
     }
     if(track.spine){
-      const spine=new T.Mesh(spineSticker,new T.MeshStandardMaterial({map:labelTexture(track.spine,true),roughness:.92}));
+      const cutout=track.coverLayout==="windowed";
+      const spine=new T.Mesh(spineSticker,new T.MeshStandardMaterial({
+        map:cutout?transparentSticker(track.spine,true):labelTexture(track.spine,true),
+        alphaTest:cutout ? .42 : 0,roughness:.92,polygonOffset:cutout,polygonOffsetFactor:-1,polygonOffsetUnits:-1
+      }));
       spine.rotation.y=Math.PI;
       spine.position.set(-.0008,.00516,-.03283);
       front.add(spine);

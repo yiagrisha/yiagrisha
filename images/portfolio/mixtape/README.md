@@ -1,4 +1,5 @@
 # Monthly tapes
-Shell: [Cassette by Koloss Art](https://kolossart.gumroad.com/l/freecassette), CC0 1.0. The browser GLB includes only the original geometry; all embedded textures and the editorial-only label were deliberately excluded. The site adds neutral materials, replacement artwork and rotates the model’s own two wheels in Three.js. The previous Grab3D GLB is kept as a backup and is not loaded.
 
-Update the month and five entries in `mixtape.json`. Give each a title, artist, and local audio file you have permission to share. All cassettes share a black shell; without artwork they are blank. Optional `cover` points to a local square/landscape image; the tape face fits it to a 3.5:1 printed strip. Optional `spine` is the separate narrow side label: design at 1008 × 120 px (8.4:1); it does not change the front artwork. Paths are relative to this folder. Set `demo` to false for a real set. The included short audio loops are original synthetic test fixtures, not commercial recordings.
+Shell: [Cassette by Koloss Art](https://kolossart.gumroad.com/l/freecassette), CC0 1.0. The browser GLB contains the original geometry without embedded textures. Site materials, reel motion and labels are applied in Three.js.
+
+The included short audio loops are original synthetic test fixtures, not the named recordings. Set `demo` to false only if the audio is the actual track and you have permission to publish it. Paths in `mixtape.json` are relative to its folder. Windowed front artwork uses 864 × 399 px; spine artwork uses 648 × 80 px.
