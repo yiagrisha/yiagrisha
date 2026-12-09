@@ -11,10 +11,13 @@ function mount(portrait) {
   const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
   const smooth=p=>p*p*(3-2*p);
 
+  const desktop=matchMedia("(min-width: 720px)");
+  const chunkSize=16;
+  const pad=i=>String(i).padStart(3,"0");
   const anchor=38;
   const turn=clip(0,111,"");
   const music=clip(112,96,"listening/");
-  const musicFps=20, musicLoopIn=48;
+  const musicFps=20, musicLoopIn=48, musicStartBuffer=80;
   const endpointEase=4;
   function musicFrame(time) {
     const pos=time*musicFps/1000;
@@ -31,10 +34,10 @@ function mount(portrait) {
   let current=0,target=0,painted=0,raf,prior=0,playing=false,transition,loopTime=0;
 
   function clip(start,last,prefix) {
-    const order=[0,last];
-    for(let i=6;i<last;i+=6) order.push(i);
-    for(let i=1;i<last;i++) if(i%6) order.push(i);
-    return {start,last,prefix,order,frames:new Array(last+1),next:0,workers:0};
+    const chunks=Array.from({length:Math.ceil((last+1)/chunkSize)},(_,i)=>({
+      start:i*chunkSize,state:"queued",
+    }));
+    return {start,last,prefix,chunks,frames:new Array(last+1),workers:0,decoded:0};
   }
 
   function paint(frame) {
@@ -62,16 +65,33 @@ function mount(portrait) {
     applyTrackedCable(turnCloseCable[0],false);
   }
 
+  function reachable(from,to) {
+    const first=Math.round(from), last=Math.round(to);
+    const set=first>=music.start?music:turn;
+    const step=Math.sign(last-first);
+    if(!step) return to;
+    for(let i=first+step;i!==last+step;i+=step) {
+      if(!set.frames[i-set.start]) return i-step;
+    }
+    return to;
+  }
+
   function tick(time) {
     raf=undefined;
     const dt=prior?Math.min(50,time-prior):16.7;
     prior=time;
+    let waiting=false;
     if(transition) {
-      transition.time+=dt;
+      const nextTime=transition.time+dt;
       const end=transition.end??(playing?music.start:target);
-      const p=clamp(transition.time/transition.duration,0,1);
-      current=transition.from+(end-transition.from)*smooth(p);
-      if(p===1) {
+      const p=clamp(nextTime/transition.duration,0,1);
+      const next=transition.from+(end-transition.from)*smooth(p);
+      waiting=reachable(current,next)!==next;
+      if(!waiting) {
+        transition.time=nextTime;
+        current=next;
+      }
+      if(p===1&&!waiting) {
         const {join}=transition;
         transition=undefined;
         loopTime=0;
@@ -82,14 +102,21 @@ function mount(portrait) {
         }
       }
     } else if(playing) {
-      loopTime+=dt;
-      current=music.start+musicFrame(loopTime);
+      const nextTime=loopTime+dt;
+      const next=music.start+musicFrame(nextTime);
+      waiting=reachable(current,next)!==next;
+      if(!waiting) {
+        loopTime=nextTime;
+        current=next;
+      }
     } else {
-      current+=(target-current)*(1-Math.exp(-dt/90));
-      if(Math.abs(target-current)<.2) current=target;
+      const next=current+(target-current)*(1-Math.exp(-dt/90));
+      const desired=Math.abs(target-next)<.2?target:next;
+      current=reachable(current,desired);
+      waiting=current!==desired;
     }
     paint(Math.round(current));
-    if(transition||playing||current!==target) wake();
+    if(!waiting&&(transition||playing||current!==target)) wake();
     else prior=0;
   }
 
@@ -101,34 +128,99 @@ function mount(portrait) {
     const page=document.scrollingElement;
     target=turn.last*clamp(page.scrollTop/Math.max(1,page.scrollHeight-page.clientHeight),0,1);
     if(!playing) wake();
+    pump();
   }
 
-  async function load(set) {
+  // Fetch runs of adjacent frames together; keep their decoded images and cable
+  // metadata indexed exactly as before. Individual JPEGs are a network fallback.
+  async function load(set,chunk,priority) {
+    chunk.state="loading";
     set.workers++;
+    const start=chunk.start, count=Math.min(chunkSize,set.last+1-start);
+    let pack;
     try {
-      while(set.next<set.order.length&&!motion.matches) {
-        const i=set.order[set.next++];
-        const frame=new Image();
-        frame.src=new URL(set.prefix+String(i).padStart(3,"0")+".jpg",base).href;
-        try {
-          await frame.decode();
-          set.frames[i]=frame;
-          if(Math.abs(current-(set.start+i))<=12) wake();
-        } catch { /* hold the most recent drawable frame */ }
+      const response=await fetch(new URL(set.prefix+"frames-"+pad(start)+".bin",base),{priority});
+      if(!response.ok) throw new Error("Frame pack unavailable");
+      const data=await response.arrayBuffer();
+      const header=new DataView(data);
+      const ranges=[];
+      let offset=4*count;
+      for(let i=0;i<count;i++) {
+        const size=header.getUint32(4*i,true);
+        if(!size||offset+size>data.byteLength) throw new Error("Invalid frame pack");
+        ranges.push([offset,offset+size]);
+        offset+=size;
       }
-    } finally {set.workers--;}
+      if(offset!==data.byteLength) throw new Error("Invalid frame pack size");
+      pack=ranges.map(([a,b])=>new Blob([data.slice(a,b)],{type:"image/webp"}));
+    } catch { /* Try the original individual JPEGs. */ }
+    await Promise.all(Array.from({length:count},async(_,n)=>{
+      const i=start+n;
+      const jpeg=new URL(set.prefix+pad(i)+".jpg",base).href;
+      let url=pack?URL.createObjectURL(pack[n]):null;
+      const frame=new Image();
+      try {
+        frame.src=url??jpeg;
+        try { await frame.decode(); }
+        catch(error) {
+          if(!url) throw error;
+          URL.revokeObjectURL(url);url=null;
+          frame.src=jpeg;
+          await frame.decode();
+        }
+        set.frames[i]=frame;
+        set.decoded++;
+      } catch {
+        if(url) URL.revokeObjectURL(url);
+      }
+    }));
+    chunk.state="done";
+    set.workers--;
+    if(!motion.matches) {
+      syncMusic();
+      wake();
+      pump();
+    }
   }
 
-  function preload(set,n) {
-    while(!motion.matches&&set.workers<n&&set.next<set.order.length) void load(set);
+  function pump() {
+    if(motion.matches) return;
+    const head=Math.round(current);
+    const destination=transition?.end??target;
+    const pivot=head>=music.start?anchor:head;
+    const direction=Math.sign(destination-pivot)||1;
+    const priorities=[pivot,clamp(pivot+direction*chunkSize,0,turn.last),destination,0,anchor];
+    const wanted=priorities
+      .map(i=>turn.chunks[Math.floor(clamp(i,0,turn.last)/chunkSize)])
+      .concat(turn.chunks);
+    while(turn.workers<3) {
+      const chunk=wanted.find(b=>b.state==="queued");
+      if(!chunk) break;
+      void load(turn,chunk,turn.decoded<chunkSize?"high":"auto");
+    }
+
+    // Prepare the desktop listening take in the background once the opening
+    // turn is usable, and prioritize it when a cassette goes into the deck.
+    const inserted=Boolean(deck?.hasAttribute("data-loaded")||deck?.hasAttribute("data-playing"));
+    const early=turn.decoded>=chunkSize&&!navigator.connection?.saveData;
+    if(!desktop.matches||(!inserted&&!early)) return;
+    while(music.workers<(inserted?2:1)) {
+      const chunk=music.chunks.find(b=>b.state==="queued");
+      if(!chunk) break;
+      void load(music,chunk,inserted?"high":"low");
+    }
   }
 
   const travelTime=(from,to)=>clamp(Math.abs(to-from)*10,140,720);
 
   function syncMusic() {
-    // Prepare the listening frames during the cassette insertion, not on page open.
-    if (deck?.hasAttribute("data-loaded")) preload(music,2);
-    const next=!motion.matches&&Boolean(deck?.hasAttribute("data-playing"));
+    pump();
+    // Start once there is a contiguous buffer, not a handful of isolated
+    // poses. If the connection falls behind, stop the animation clock.
+    let buffered=0;
+    while(music.frames[buffered]) buffered++;
+    const next=desktop.matches&&!motion.matches&&buffered>=musicStartBuffer
+      &&Boolean(deck?.hasAttribute("data-playing"));
     if(next===playing) return;
     playing=next;
     current=painted;
@@ -154,7 +246,6 @@ function mount(portrait) {
       resetCable();
     } else {
       resetCable();
-      preload(turn,4);
       measure();syncMusic();
     }
   }
@@ -162,6 +253,7 @@ function mount(portrait) {
   window.addEventListener("scroll",measure,{passive:true});
   window.addEventListener("resize",measure,{passive:true});
   motion.addEventListener("change",preferences);
+  desktop.addEventListener("change",syncMusic);
   if(deck) new MutationObserver(syncMusic).observe(deck,{attributes:true,attributeFilter:["data-loaded","data-playing"]});
   preferences();
 }

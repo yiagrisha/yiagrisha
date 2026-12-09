@@ -597,6 +597,8 @@ function mount({tracks,demo=false}) {
   window.addEventListener("lostpointercapture",endDrag);
 
   preview(0);
+  // Keep the shelf empty until every cassette can appear with its artwork.
+  root.setAttribute("data-tapes-pending","");
   mount3D({slots,tracks,well,deck,motion,scale,ejectDistance,entryGap,setReelOffset:(x,y,halfWidth,halfHeight,centerOffset)=>{
     reelX=x;reelY=y;tapeHalfWidth=halfWidth;tapeHalfHeight=halfHeight;
     deck.style.setProperty("--cassette-center-offset",centerOffset+"px");
@@ -609,7 +611,8 @@ function mount({tracks,demo=false}) {
       if(drag?.active)return drag;
       if(transfer && performance.now()-transfer.at<transfer.duration)return transfer;
       transfer=undefined;
-    }}).catch((error) => console.warn("Using the cassette shelf fallback.",error));
+    }}).catch((error) => console.warn("Using the cassette shelf fallback.",error))
+    .finally(() => root.removeAttribute("data-tapes-pending"));
 }
 
 function guideInsertion(rail,previousGuide,previous,x,y) {
@@ -675,6 +678,13 @@ async function mount3D({slots,tracks,well,deck,motion,scale,ejectDistance,entryG
   scene.add(lift);
 
   const ink=new T.Color(getComputedStyle(root).getPropertyValue("--portfolio-ink").trim());
+  const artwork=[];
+  // Settles after the image is painted into its texture, or if it fails to load.
+  const loadArt=(art,src,paint)=>artwork.push(new Promise((done)=>{
+    art.onload=()=>{paint();done();};
+    art.onerror=done;
+    art.src=src;
+  }));
 
   function labelTexture(artwork,spine){
     const cv=document.createElement("canvas");
@@ -695,8 +705,7 @@ async function mount3D({slots,tracks,well,deck,motion,scale,ejectDistance,entryG
     texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
     if (artwork) {
       const art=new Image();
-      art.onload=()=>{paint(art);texture.needsUpdate=true;};
-      art.src=new URL(artwork,assets);
+      loadArt(art,new URL(artwork,assets),()=>{paint(art);texture.needsUpdate=true;});
     }
     return texture;
   }
@@ -710,7 +719,7 @@ async function mount3D({slots,tracks,well,deck,motion,scale,ejectDistance,entryG
     map.colorSpace=T.SRGBColorSpace;
     map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
     const art=new Image();
-    art.onload=()=>{
+    const paint=()=>{
       if(spine && art.width*canvas.height!==art.height*canvas.width){
         // Trim invisible padding on legacy artwork; exact-size templates keep their margins.
         const source=document.createElement("canvas");
@@ -732,7 +741,7 @@ async function mount3D({slots,tracks,well,deck,motion,scale,ejectDistance,entryG
       }
       map.needsUpdate=true;
     };
-    art.src=new URL(path,assets);
+    loadArt(art,new URL(path,assets),paint);
     return map;
   }
 
@@ -1219,5 +1228,8 @@ async function mount3D({slots,tracks,well,deck,motion,scale,ejectDistance,entryG
   window.addEventListener("pointermove",wake);
   renderer.domElement.addEventListener("webglcontextlost",()=>{seen=false;root.removeAttribute("data-model");renderer.domElement.hidden=true;});
   wake();
+  await Promise.all(artwork);
+  // Let the render loop upload the finished textures before the shelf appears.
+  await new Promise((done)=>requestAnimationFrame(()=>requestAnimationFrame(done)));
 
 }

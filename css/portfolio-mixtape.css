@@ -105,6 +105,7 @@
   text-shadow: 0 1px 2px #2228;
 }
 .mixtape-tape[data-open] .mixtape-tape__fallback { writing-mode: horizontal-tb; }
+.mixtape[data-tapes-pending] :is(.mixtape-tape, .mixtape-3d) { visibility: hidden; }
 .mixtape[data-model] .mixtape-tape__fallback,
 .mixtape[data-model] .mixtape-deck__fallback { visibility: hidden; }
 
