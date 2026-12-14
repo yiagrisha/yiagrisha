@@ -202,9 +202,7 @@
   block-size: var(--portfolio-contact-height);
   margin-block-start: 0;
   padding-inline: 16px 12px;
-  border-radius: var(--portfolio-intro-radius);
-  corner-shape: squircle;
-  overflow: hidden;
+  --ids__radius: var(--portfolio-intro-radius);
   background:
     linear-gradient(to right, var(--seek-hover-layer) var(--seek-progress), transparent var(--seek-progress)),
     linear-gradient(to right, var(--seek-fill) var(--seek-progress), var(--seek-surface) var(--seek-progress));
@@ -244,8 +242,7 @@
 .ids.portfolio-page .mixtape-transport__keys button {
   height: 24px;
   border: 0;
-  border-radius: 8px;
-  corner-shape: squircle;
+  --ids__radius: 8px;
   padding: 0;
   background: transparent;
   color: inherit;
@@ -321,8 +318,7 @@
   width: 26px;
   height: 24px;
   color: var(--mixtape-control-ink);
-  border-radius: 8px;
-  corner-shape: squircle;
+  --ids__radius: 8px;
   cursor: pointer;
 }
 .ids.portfolio-page .mixtape .mixtape-deck__reinsert {

@@ -56,8 +56,7 @@
 .ids .portfolio-badge-field > .portfolio-badge::before { content: none; }
 .portfolio-badge.is-tag {
   padding: 1px 4px;
-  border-radius: 8px;
-  corner-shape: squircle;
+  --ids__radius: 8px;
   font: 600 12px/16px var(--portfolio-font);
   color: var(--portfolio-muted);
   background: #f0f0f0;
@@ -123,4 +122,24 @@
 }
 .portfolio-badge-box[data-floating] .portfolio-badge[data-dragging] .portfolio-badge-link {
   cursor: grabbing;
+}
+
+/* The photo and the logo box share one card. Where squircle corners work, each
+   piece rounds its own outer corners (so the box keeps its shadow). Elsewhere
+   (Safari, so every iPad/iPhone browser, and Firefox) the design system's
+   mask rounds the whole card at once, and the pieces stay square inside it. */
+.portfolio-intro-media.ids__rounded {
+  --ids__radius: var(--portfolio-intro-radius);
+  border-radius: 0;
+  overflow: visible;
+}
+/* PRO is a white tag with a shadow, which a mask would cut off. */
+.portfolio-badge.is-pro {
+  border-radius: 8px;
+  corner-shape: squircle;
+}
+@supports not (corner-shape: squircle) {
+  .portfolio-intro-media .portfolio-avatar-frame.ids__rounded[data-portrait-scroll],
+  .portfolio-badge-box { border-radius: 0; }
+  .portfolio-badge.is-pro { border-radius: 5px; }
 }

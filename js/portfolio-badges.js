@@ -11,7 +11,7 @@ function initBadges(box) {
   const squircle = CSS.supports("corner-shape", "squircle");
   const masks = new WeakMap();
   let width = 0, height = 0, radius = 24, time = 0, last = 0, req = 0;
-  let active = false, onScreen = false, ready = false;
+  let active = false, onScreen = false, ready = false, settled = false;
   let next = 0, launchAt = .32, accumulator = 0;
   let bodies = [];
   let pointerHeld = null, keyboardHeld = null;
@@ -437,10 +437,17 @@ function initBadges(box) {
           b.y >= b.top+inset && b.y <= height-b.bottom-inset) b.inBox = true;
       wall(b);
     }
+    if (!settled && next === bodies.length && bodies.every(b => b.inBox)) landed();
     for(let pass=0;pass<2;pass++) {
       for(let i=0;i<next;i++) for(let j=i+1;j<next;j++) collide(bodies[i],bodies[j]);
       for(let i=0;i<next;i++) if (!isHeld(bodies[i])) wall(bodies[i]);
     }
+  }
+  function landed() {
+    if (settled) return;
+    settled = true;
+    window.portfolioBadgesLanded = true;
+    window.dispatchEvent(new Event('portfolio:badges-landed'));
   }
   function step(now) {
     req = 0;
@@ -466,9 +473,12 @@ function initBadges(box) {
   const tag = box.querySelector('.is-tag');
   const font = getComputedStyle(tag);
   const fontLoad = document.fonts.load(`${font.fontWeight} ${font.fontSize} ${font.fontFamily}`, 'Fintech B2B B2C');
-  Promise.allSettled([fontLoad, ...images.map(img => img.decode())]).then(() => {
+  // Wait for the videos and portrait as well (see index.html): their loading
+  // work would otherwise stall the logos mid-flight.
+  Promise.allSettled([fontLoad, ...images.map(img => img.decode()), window.portfolioPrimaryContent]).then(() => {
     if (!box.isConnected) return;
     ready = true;
     measure();
+    if (!active) landed();
   });
 }

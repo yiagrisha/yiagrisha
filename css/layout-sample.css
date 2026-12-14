@@ -174,8 +174,7 @@ body.portfolio-page {
   min-height: var(--portfolio-contact-height);
   padding: 0 16px;
   border: 0;
-  border-radius: var(--portfolio-intro-radius);
-  corner-shape: squircle;
+  --ids__radius: var(--portfolio-intro-radius);
   background: var(--portfolio-ink);
   color: var(--portfolio-paper);
   font: inherit;
@@ -708,4 +707,17 @@ body.portfolio-page {
 .portfolio-avatar-frame[data-portrait-scroll] {
   cursor: default;
   touch-action: pan-y;
+}
+
+/* Without squircle corners (Safari, so every iPad/iPhone browser, and Firefox)
+   the design system draws them with an SVG mask (.ids__rounded). A mask would
+   also cut off the shadow of the mobile Contact dock, so the dock gets a
+   smaller circular radius instead: .55x matches a squircle's depth. */
+@supports not (corner-shape: squircle) {
+  @media (width < 720px) {
+    .portfolio-contacts,
+    .portfolio-contacts[data-open] {
+      border-radius: calc(var(--portfolio-mobile-dock-radius) * .55) calc(var(--portfolio-mobile-dock-radius) * .55) 0 0;
+    }
+  }
 }

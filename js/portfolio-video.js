@@ -27,9 +27,13 @@ document.querySelectorAll("[data-case-video]").forEach((frame) => {
     toggle?.setAttribute("aria-label", playing ? "Pause video" : "Play video");
   };
 
+  // iPad and iPhone can refuse to start a video on their own (Low Power Mode,
+  // or play() called before the file is ready). Try again once the file can
+  // play, and on the visitor's first tap anywhere: a tap lets the page start it.
+  let blocked = false;
   const play = () => {
     load();
-    video.play().catch(sync); // A blocked autoplay leaves the frame available to click.
+    video.play().then(() => { blocked = false; }, () => { blocked = true; sync(); });
     sync();
   };
 
@@ -70,6 +74,16 @@ document.querySelectorAll("[data-case-video]").forEach((frame) => {
   }
 
   ["play", "pause", "ended"].forEach((event) => video.addEventListener(event, sync));
+  ["loadeddata", "canplay"].forEach((event) => video.addEventListener(event, () => {
+    if (video.paused) updatePlayback();
+  }));
+  const retryAfterTap = (event) => {
+    // A tap on the video itself goes to its own play/pause button instead.
+    if (!blocked || event.target.closest?.("[data-case-video]")) return;
+    updatePlayback();
+  };
+  ["pointerup", "touchend", "keydown"].forEach((type) =>
+    document.addEventListener(type, retryAfterTap, { passive: true }));
   document.addEventListener("visibilitychange", updatePlayback);
   motion.addEventListener("change", () => {
     if (motion.matches) pressAnimation?.cancel();
