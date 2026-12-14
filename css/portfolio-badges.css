@@ -8,9 +8,10 @@
   height: 0;
   margin-block-end: -12px;
 }
+/* The card (.portfolio-intro-media) rounds and clips both pieces at once,
+   so the photo and the logo box stay square inside it. */
 .portfolio-intro-media .portfolio-avatar-frame.ids__rounded[data-portrait-scroll] {
-  border-radius: var(--portfolio-intro-radius) 0 0 var(--portfolio-intro-radius);
-  corner-shape: squircle;
+  border-radius: 0;
   mask-image: none;
   -webkit-mask-image: none;
 }
@@ -18,11 +19,16 @@
   position: relative;
   flex: 1 1 auto;
   min-width: 0;
-  height: 160px;
-  border-radius: 0 var(--portfolio-intro-radius) var(--portfolio-intro-radius) 0;
+  /* 1px inside the grey card at the top, right and bottom: the grey shows
+     as a hairline border that never sticks out past the photo's edge. */
+  height: 158px;
+  margin: 1px 1px 1px 0;
+  /* Its own corners, 1px smaller than the card's so the grey border keeps
+     its width all the way round them. */
+  --badge-box-radius: calc(var(--portfolio-intro-radius) - 1px);
+  border-radius: 0 var(--badge-box-radius) var(--badge-box-radius) 0;
   corner-shape: squircle;
   background: var(--portfolio-paper);
-  box-shadow: 0 0 0 1px rgb(2 2 2 / .035), 1px 2px 6px rgb(2 2 2 / .045);
   overflow: hidden;
   isolation: isolate;
 }
@@ -56,10 +62,20 @@
 .ids .portfolio-badge-field > .portfolio-badge::before { content: none; }
 .portfolio-badge.is-tag {
   padding: 1px 4px;
-  --ids__radius: 8px;
-  font: 600 12px/16px var(--portfolio-font);
+  font: 500 12px/16px var(--portfolio-font);
   color: var(--portfolio-muted);
   background: #f0f0f0;
+}
+/* Fintech, B2B and B2C are ready-made SVGs: the text is outlined and the
+   squircle corners are drawn in, so they need neither a font nor rounding.
+   The radius only shapes their collisions in portfolio-badges.js. */
+.ids .portfolio-badge-field > .portfolio-badge.is-chip { padding: 0; }
+.portfolio-badge.is-chip { border-radius: 8px; }
+.portfolio-badge.is-chip img {
+  display: block;
+  width: auto;
+  height: 18px;
+  max-width: none;
 }
 .portfolio-badge.is-pro {
   padding-block: 4px;
@@ -124,14 +140,13 @@
   cursor: grabbing;
 }
 
-/* The photo and the logo box share one card. Where squircle corners work, each
-   piece rounds its own outer corners (so the box keeps its shadow). Elsewhere
-   (Safari, so every iPad/iPhone browser, and Firefox) the design system's
-   mask rounds the whole card at once, and the pieces stay square inside it. */
+/* The photo and the logo box share one card, rounded by the design system's
+   squircle (an SVG mask where corner-shape is missing: Safari, so every
+   iPad/iPhone browser, and Firefox). Its grey is the tags' colour. */
 .portfolio-intro-media.ids__rounded {
   --ids__radius: var(--portfolio-intro-radius);
-  border-radius: 0;
-  overflow: visible;
+  background: #f0f0f0;
+  box-shadow: 1px 2px 6px rgb(2 2 2 / .045);
 }
 /* PRO is a white tag with a shadow, which a mask would cut off. */
 .portfolio-badge.is-pro {
@@ -139,7 +154,12 @@
   corner-shape: squircle;
 }
 @supports not (corner-shape: squircle) {
-  .portfolio-intro-media .portfolio-avatar-frame.ids__rounded[data-portrait-scroll],
-  .portfolio-badge-box { border-radius: 0; }
   .portfolio-badge.is-pro { border-radius: 5px; }
+  /* The design system's mask, right-hand corners only. */
+  .portfolio-badge-box {
+    border-radius: 0;
+    mask:
+      url('data:image/svg+xml;utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="m0,0 l99,0 c.909,0 1,.091 1,1 l0,99 l-100,0 l0,-100 Z"/></svg>') top right / calc(var(--badge-box-radius) * 100) no-repeat intersect,
+      url('data:image/svg+xml;utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="m0,0 l100,0 l0,99 c0,.909 -.091,1 -1,1 l-99,0 Z"/></svg>') bottom right / calc(var(--badge-box-radius) * 100) no-repeat intersect;
+  }
 }

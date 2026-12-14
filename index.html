@@ -51,10 +51,9 @@
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <!-- Start the first screen's files before the stylesheets and scripts that
-         ask for them: the two PT Root UI weights on the first screen (medium
-         and bold), the first video's poster and the first run of portrait frames. -->
+         ask for them: PT Root UI medium (the only weight the page uses), the
+         first video's poster and the first run of portrait frames. -->
     <link rel="preload" href="fonts/PT-Root-UI.ofl/PT/PT/PT-Root-UI/pt-root-ui_medium.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/PT-Root-UI.ofl/PT/PT/PT-Root-UI/pt-root-ui_bold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="images/portfolio/video/kniga-skeleton-v2-dec14.webp?v=3e068b49" as="image" fetchpriority="high" />
     <link rel="preload" href="images/portfolio/portrait-dec07-closeup/frames-000.bin" as="fetch" crossorigin />
     <link rel="stylesheet" href="css/tokens/palette.css?v=5918176c" />
@@ -66,9 +65,9 @@
     <link rel="stylesheet" href="css/components/ids.css?v=068b4496" />
     <link rel="stylesheet" href="css/components/button.css?v=ec769532" />
     <link rel="stylesheet" href="css/components/list-menu.css?v=6e00ee4a" />
-    <link rel="stylesheet" href="css/layout-sample.css?v=4b50b433" />
+    <link rel="stylesheet" href="css/layout-sample.css?v=6260bdd6" />
     <link rel="stylesheet" href="css/portfolio-mixtape.css?v=6e68a414" />
-    <link rel="stylesheet" href="css/portfolio-badges.css?v=612d7151" />
+    <link rel="stylesheet" href="css/portfolio-badges.css?v=11e115c8" />
   </head>
 
   <body class="ids portfolio-page">
@@ -82,11 +81,11 @@
               </div>
               <div class="portfolio-badge-box" data-badge-box>
                 <ul class="portfolio-badge-field" aria-label="Industries and products" role="list">
-                  <li class="portfolio-badge is-tag ids__rounded" data-badge>Fintech</li>
+                  <li class="portfolio-badge is-chip" data-badge><img src="images/portfolio/profile-badges/tag-fintech.svg?v=8f2ec5d5" alt="Fintech" width="48" height="18" /></li>
                   <li class="portfolio-badge is-logo" data-badge><a class="portfolio-badge-link" data-badge-hover href="https://www.tbank-online.com/" target="_blank" rel="noopener noreferrer"><img src="images/Tbank.svg" alt="T-Bank" width="25" height="25" /></a></li>
-                  <li class="portfolio-badge is-tag ids__rounded" data-badge>B2B</li>
+                  <li class="portfolio-badge is-chip" data-badge><img src="images/portfolio/profile-badges/tag-b2b.svg?v=11fddb62" alt="B2B" width="29" height="18" /></li>
                   <li class="portfolio-badge is-logo" data-badge><a class="portfolio-badge-link" data-badge-hover href="https://kreditka.expert/" target="_blank" rel="noopener noreferrer"><img src="images/portfolio/profile-badges/kreditka.png" alt="Kreditka.Expert" width="25" height="25" /></a></li>
-                  <li class="portfolio-badge is-tag ids__rounded" data-badge>B2C</li>
+                  <li class="portfolio-badge is-chip" data-badge><img src="images/portfolio/profile-badges/tag-b2c.svg?v=66413b47" alt="B2C" width="30" height="18" /></li>
                   <li class="portfolio-badge is-tag is-pro" data-badge><a class="portfolio-badge-link" data-badge-hover href="https://sellers.mvideo.ru/" target="_blank" rel="noopener noreferrer"><img src="images/portfolio/profile-badges/pro.svg" alt="PRO" width="37" height="10" /></a></li>
                   <li class="portfolio-badge is-logo" data-badge><a class="portfolio-badge-link" data-badge-hover href="https://www.mvideo.ru/info/marketplace" target="_blank" rel="noopener noreferrer"><img src="images/portfolio/profile-badges/mvideo.png" alt="M.Video" width="25" height="25" /></a></li>
                 </ul>
@@ -202,19 +201,7 @@
           <article class="portfolio-project" data-portfolio-project data-project-code="Grisha Silin" data-project-title="@yiagrisha" data-project-heading="Grisha Silin × @yiagrisha">
             <div class="portfolio-case-video ids__rounded" data-case-video>
               <img class="portfolio-case-video__poster" src="images/portfolio/video/kniga-skeleton-v2-dec14.webp?v=3e068b49" alt="" width="1080" height="1080" fetchpriority="high" />
-              <video id="seller-portal-reel" data-src="images/portfolio/video/kniga-skeleton-v2-dec14.mp4?v=6c2cf258" muted loop playsinline preload="none" aria-label="M.Video seller portal demo"></video>
-              <button type="button" class="portfolio-case-video__toggle" data-video-toggle hidden
-                aria-label="Play video" aria-controls="seller-portal-reel">
-                <span class="portfolio-case-video__glyph" aria-hidden="true">
-                  <svg class="portfolio-case-video__play" width="32" height="32" viewBox="0 0 32 32">
-                    <path d="M10 5.8a1.5 1.5 0 0 0-2.3 1.3v17.8a1.5 1.5 0 0 0 2.3 1.3l15.7-8.9a1.5 1.5 0 0 0 0-2.6Z" fill="currentColor"/>
-                  </svg>
-                  <svg class="portfolio-case-video__pause" width="32" height="32" viewBox="0 0 32 32">
-                    <rect x="8" y="6" width="5.5" height="20" rx="1.4" fill="currentColor"/>
-                    <rect x="18.5" y="6" width="5.5" height="20" rx="1.4" fill="currentColor"/>
-                  </svg>
-                </span>
-              </button>
+              <video id="seller-portal-reel" data-src="images/portfolio/video/kniga-skeleton-v2-dec14.mp4?v=6c2cf258" autoplay muted loop playsinline preload="none" aria-label="M.Video seller portal demo"></video>
             </div>
             <div class="portfolio-project__description" lang="en">
               <p class="portfolio-copy-paragraph">An onboarding book for&nbsp;new features on&nbsp;<a href="https://www.mvideo.ru/" target="_blank" rel="noopener noreferrer">M.Video</a>’s seller&nbsp;portal</p>
@@ -223,19 +210,7 @@
           <article class="portfolio-project" data-portfolio-project data-project-code="2026" data-project-company="MV" data-project-title="Papkich" data-project-heading="M.Video">
             <div class="portfolio-case-video ids__rounded" data-case-video>
               <img class="portfolio-case-video__poster" src="images/portfolio/video/papkich-promo.webp?v=1d304c6a" alt="" width="1080" height="1080" decoding="async" />
-              <video id="papkich-promo-reel" data-src="images/portfolio/video/papkich-promo.mp4?v=bd00c45b" muted loop playsinline preload="none" aria-label="Papkich promo"></video>
-              <button type="button" class="portfolio-case-video__toggle" data-video-toggle hidden
-                aria-label="Play video" aria-controls="papkich-promo-reel">
-                <span class="portfolio-case-video__glyph" aria-hidden="true">
-                  <svg class="portfolio-case-video__play" width="32" height="32" viewBox="0 0 32 32">
-                    <path d="M10 5.8a1.5 1.5 0 0 0-2.3 1.3v17.8a1.5 1.5 0 0 0 2.3 1.3l15.7-8.9a1.5 1.5 0 0 0 0-2.6Z" fill="currentColor"/>
-                  </svg>
-                  <svg class="portfolio-case-video__pause" width="32" height="32" viewBox="0 0 32 32">
-                    <rect x="8" y="6" width="5.5" height="20" rx="1.4" fill="currentColor"/>
-                    <rect x="18.5" y="6" width="5.5" height="20" rx="1.4" fill="currentColor"/>
-                  </svg>
-                </span>
-              </button>
+              <video id="papkich-promo-reel" data-src="images/portfolio/video/papkich-promo.mp4?v=bd00c45b" autoplay muted loop playsinline preload="none" aria-label="Papkich promo"></video>
             </div>
             <p class="portfolio-project__description" lang="en">Papkich — an AI assistant for sellers on&nbsp;the <a href="https://www.mvideo.ru/" target="_blank" rel="noopener noreferrer">M.Video</a> marketplace</p>
           </article>
@@ -243,7 +218,7 @@
       </div>
     </main>
 
-    <script src="js/portfolio-video.js?v=fbdd8837" defer></script>
+    <script src="js/portfolio-video.js?v=99bc0a99" defer></script>
     <script type="module" src="js/portrait-scroll.js?v=67744327"></script>
     <script type="module" src="js/layout-sample.js?v=5f21d06c"></script>
     <script type="module">
@@ -292,6 +267,6 @@
       syncShelf();
       desktopShelf.addEventListener("change", syncShelf);
     </script>
-    <script type="module" src="js/portfolio-badges.js?v=19000848"></script>
+    <script type="module" src="js/portfolio-badges.js?v=eef435e1"></script>
   </body>
 </html>

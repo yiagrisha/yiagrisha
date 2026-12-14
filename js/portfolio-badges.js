@@ -470,12 +470,7 @@ function initBadges(box) {
   reduced.addEventListener('change', setup);
   setup();
   const images = [...box.querySelectorAll('img')];
-  const tag = box.querySelector('.is-tag');
-  const font = getComputedStyle(tag);
-  const fontLoad = document.fonts.load(`${font.fontWeight} ${font.fontSize} ${font.fontFamily}`, 'Fintech B2B B2C');
-  // Wait for the videos and portrait as well (see index.html): their loading
-  // work would otherwise stall the logos mid-flight.
-  Promise.allSettled([fontLoad, ...images.map(img => img.decode()), window.portfolioPrimaryContent]).then(() => {
+  Promise.allSettled([...images.map(img => img.decode()), window.portfolioPrimaryContent]).then(() => {
     if (!box.isConnected) return;
     ready = true;
     measure();

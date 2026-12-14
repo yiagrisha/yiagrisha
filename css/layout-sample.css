@@ -178,7 +178,7 @@ body.portfolio-page {
   background: var(--portfolio-ink);
   color: var(--portfolio-paper);
   font: inherit;
-  font-weight: 700;
+  font-weight: 500;
   line-height: var(--portfolio-body-line);
   cursor: pointer;
   transition: background var(--ids__duration-base) var(--ids__easing-base);
@@ -589,66 +589,6 @@ body.portfolio-page {
   .portfolio-case-video video {
     transition: opacity 450ms ease-out;
   }
-}
-
-.portfolio-case-video__toggle {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  appearance: none;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: white;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.portfolio-case-video__toggle[hidden],
-.portfolio-case-video__glyph,
-.portfolio-case-video:not([data-playing]) .portfolio-case-video__pause,
-.portfolio-case-video[data-playing] .portfolio-case-video__play {
-  display: none;
-}
-
-.portfolio-case-video__toggle:focus-visible {
-  outline: 2px solid var(--portfolio-ink);
-  outline-offset: -4px;
-}
-
-@media (min-width: 720px) and (hover: hover) and (pointer: fine) {
-  .ids .portfolio-case-video__toggle {
-    background: transparent;
-    transition: background 160ms ease;
-  }
-
-  .portfolio-case-video__glyph {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    opacity: 0;
-    filter: drop-shadow(0 1px 4px color-mix(in srgb, var(--portfolio-ink) 28%, transparent));
-    transition: opacity 160ms ease;
-  }
-
-  .ids .portfolio-case-video__toggle:is(:hover, :focus-visible) {
-    background: color-mix(in srgb, var(--portfolio-ink) var(--portfolio-hover-alpha), transparent);
-  }
-
-  .portfolio-case-video__toggle:is(:hover, :focus-visible) .portfolio-case-video__glyph {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ids .portfolio-case-video__toggle,
-  .portfolio-case-video__glyph { transition: none; }
 }
 
 .portfolio-avatar-frame[data-portrait-3d] {
