@@ -7,7 +7,7 @@ body.portfolio-page {
   font-family: var(--portfolio-font);
   letter-spacing: 0;
   word-spacing: 0;
-  font-weight: 400;
+  font-weight: 500; /* Only medium and bold are used, so no third font file loads. */
   --portfolio-ink: #020202;
   --portfolio-muted: #707070;
   --portfolio-paper: #ffffff;
@@ -53,7 +53,12 @@ body.portfolio-page {
 
 .portfolio-layout {
   --portfolio-video-size: calc(100cqi - var(--portfolio-sidebar-width) - var(--portfolio-column-gap));
-  --portfolio-video-inset: max(0px, calc((100dvh - var(--portfolio-video-size)) / 2));
+  /* Centre the first video, but never further down than the sidebar content
+     allows, so the avatar and the video always share the same top line. */
+  --portfolio-video-inset: max(0px, min(
+    calc((100dvh - var(--portfolio-video-size)) / 2),
+    calc((100dvh - var(--portfolio-sidebar-content, 0px)) / 2)
+  ));
   display: grid;
   grid-template-columns: var(--portfolio-sidebar-width) minmax(0, 1fr);
   column-gap: var(--portfolio-column-gap);
@@ -180,6 +185,18 @@ body.portfolio-page {
   transition: background var(--ids__duration-base) var(--ids__easing-base);
 }
 
+/* Press feedback: the same squeeze Copy email used to have. */
+@media (prefers-reduced-motion: no-preference) {
+  .ids.portfolio-page .portfolio-contact-toggle {
+    transition: color 500ms var(--ids__easing-base),
+      background-color 500ms var(--ids__easing-base),
+      box-shadow 500ms var(--ids__easing-base),
+      opacity 500ms var(--ids__easing-base),
+      transform 120ms cubic-bezier(.2,.75,.25,1);
+  }
+  .ids.portfolio-page .portfolio-contact-toggle:active { transform: scale(.97); }
+}
+
 @media (hover: hover) {
   .ids.portfolio-page .portfolio-contact-toggle:enabled:hover {
     box-shadow: inset 0 0 0 40px color-mix(in srgb, var(--portfolio-paper) var(--portfolio-hover-alpha), transparent);
@@ -248,6 +265,12 @@ body.portfolio-page {
   cursor: pointer;
 }
 
+/* The page uses only the medium and bold weights, so the closed menu does
+   not pull in a third font file. */
+.ids .portfolio-contact-links .list-menu__item {
+  font-weight: 500;
+}
+
 .portfolio-copy-email__label {
   display: inline-flex;
   align-items: baseline;
@@ -279,10 +302,6 @@ body.portfolio-page {
 .portfolio-copy-email.is-copied .portfolio-copy-email__success > span {
   opacity: 1;
   transform: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .portfolio-copy-email:active .portfolio-copy-email__label { transform: scale(.97); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -448,15 +467,26 @@ body.portfolio-page {
   height: 32px;
 }
 
-/* Align the sticky sidebar with the first video edges. */
+/* Align the sticky sidebar with the first video edges. The column is always
+   exactly one viewport tall; its spacers shrink when the video inset would
+   push the content past the viewport, so the sidebar never scrolls. */
 @media (width >= 720px) {
   .left-column {
     justify-content: flex-start;
     gap: 16px;
-    height: auto;
-    min-block-size: max(100dvh, var(--portfolio-video-size));
-    padding-block: var(--portfolio-video-inset);
+    height: 100vh;
+    height: 100dvh;
+    min-block-size: 0;
+    padding-block: 0;
   }
+  .left-column::before,
+  .left-column::after {
+    content: "";
+    flex: 0 1 var(--portfolio-video-inset);
+  }
+  /* Cancel the column gap next to the spacers. */
+  .left-column::before { margin-block-end: -16px; }
+  .left-column::after { margin-block-start: -16px; }
 }
 
 @media (width >= 720px) and (height < 640px) {
@@ -531,11 +561,35 @@ body.portfolio-page {
   margin-inline: auto;
 }
 
-.portfolio-case-video video {
+.portfolio-case-video video,
+.portfolio-case-video__poster {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+/* The first frame shows at once; the video loads when it nears the screen
+   and fades in over it once it is actually playing (see portfolio-video.js). */
+.portfolio-case-video__poster {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.portfolio-case-video video {
+  position: relative;
+  opacity: 0;
+}
+
+.portfolio-case-video[data-video-ready] video {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-case-video video {
+    transition: opacity 450ms ease-out;
+  }
 }
 
 .portfolio-case-video__toggle {

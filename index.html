@@ -2,21 +2,73 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>yiagrisha</title>
+    <title>Grisha Silin × @yiagrisha</title>
+    <meta name="description" content="I design stuff. Built a product at T-Bank. Now working at M.Video." />
+    <link rel="canonical" href="https://yiagrisha.com/" />
     <link rel="icon" type="image/svg+xml" href="images/favicon-material-newspaper.svg" />
+    <!-- Link previews (Telegram, iMessage, LinkedIn, X and others). -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="yiagrisha" />
+    <meta property="og:url" content="https://yiagrisha.com/" />
+    <meta property="og:title" content="Grisha Silin × @yiagrisha" />
+    <meta property="og:description" content="I design stuff. Built a product at T-Bank. Now working at M.Video." />
+    <meta property="og:image" content="https://yiagrisha.com/images/og-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Grisha Silin with the logos of T-Bank, Kreditka.Expert and M.Video" />
+    <!-- Telegram plays this short loop in the link preview; others use the image. -->
+    <meta property="og:video" content="https://yiagrisha.com/images/og-video.mp4" />
+    <meta property="og:video:secure_url" content="https://yiagrisha.com/images/og-video.mp4" />
+    <meta property="og:video:type" content="video/mp4" />
+    <meta property="og:video:width" content="792" />
+    <meta property="og:video:height" content="480" />
+    <meta property="profile:first_name" content="Grisha" />
+    <meta property="profile:last_name" content="Silin" />
+    <meta property="profile:username" content="yiagrisha" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@yiagrisha69" />
+    <!-- Tells search engines that the site, the name and the profiles below are one person. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://yiagrisha.com/",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Grisha Silin",
+          "alternateName": "yiagrisha",
+          "url": "https://yiagrisha.com/",
+          "image": "https://yiagrisha.com/images/portfolio/portrait-dec07-closeup/000.jpg",
+          "jobTitle": "Designer",
+          "worksFor": {"@type": "Organization", "name": "M.Video", "url": "https://www.mvideo.ru/"},
+          "sameAs": [
+            "https://t.me/yiagrisha",
+            "https://www.linkedin.com/in/yiagrisha/",
+            "https://x.com/yiagrisha69"
+          ]
+        }
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <link rel="stylesheet" href="css/tokens/palette.css?v=black-hover" />
-    <link rel="stylesheet" href="css/tokens/colors.css?v=black-hover" />
-    <link rel="stylesheet" href="css/reset.css" />
-    <link rel="stylesheet" href="css/tokens/scales.css" />
-    <link rel="stylesheet" href="css/settings.css?v=pt-root-download" />
-    <link rel="stylesheet" href="css/page-composition/layout.css" />
-    <link rel="stylesheet" href="css/components/ids.css" />
-    <link rel="stylesheet" href="css/components/button.css" />
-    <link rel="stylesheet" href="css/components/list-menu.css?v=contact-clearance" />
-    <link rel="stylesheet" href="css/layout-sample.css?v=contact-layer" />
-    <link rel="stylesheet" href="css/portfolio-mixtape.css?v=shelf-art-dec08" />
-    <link rel="stylesheet" href="css/portfolio-badges.css?v=fling" />
+    <!-- Start the first screen's files before the stylesheets and scripts that
+         ask for them: the two PT Root UI weights on the first screen (medium
+         and bold), the first video's poster and the first run of portrait frames. -->
+    <link rel="preload" href="fonts/PT-Root-UI.ofl/PT/PT/PT-Root-UI/pt-root-ui_medium.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/PT-Root-UI.ofl/PT/PT/PT-Root-UI/pt-root-ui_bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="images/portfolio/video/kniga-skeleton-v2-dec14.webp?v=3e068b49" as="image" fetchpriority="high" />
+    <link rel="preload" href="images/portfolio/portrait-dec07-closeup/frames-000.bin" as="fetch" crossorigin />
+    <link rel="stylesheet" href="css/tokens/palette.css?v=5918176c" />
+    <link rel="stylesheet" href="css/tokens/colors.css?v=8db2c1f5" />
+    <link rel="stylesheet" href="css/reset.css?v=f8b416db" />
+    <link rel="stylesheet" href="css/tokens/scales.css?v=c61bc9d0" />
+    <link rel="stylesheet" href="css/settings.css?v=d4dd5936" />
+    <link rel="stylesheet" href="css/page-composition/layout.css?v=eb2e45e8" />
+    <link rel="stylesheet" href="css/components/ids.css?v=068b4496" />
+    <link rel="stylesheet" href="css/components/button.css?v=ec769532" />
+    <link rel="stylesheet" href="css/components/list-menu.css?v=6e00ee4a" />
+    <link rel="stylesheet" href="css/layout-sample.css?v=3dcb1838" />
+    <link rel="stylesheet" href="css/portfolio-mixtape.css?v=b572b7ee" />
+    <link rel="stylesheet" href="css/portfolio-badges.css?v=e37364a2" />
   </head>
 
   <body class="ids portfolio-page">
@@ -69,7 +121,7 @@
               </div>
             </div>
           </div>
-          <section class="mixtape" data-mixtape aria-label="Cassette player" hidden>
+          <section class="mixtape" data-mixtape data-tapes-pending aria-label="Cassette player">
             <div class="mixtape-stage">
               <div class="mixtape-shelf" data-tape-shelf aria-label="Cassette shelf"></div>
               <div class="mixtape-deck" data-tape-deck role="group" aria-label="Portable cassette player">
@@ -115,10 +167,10 @@
                   <span class="mixtape-deck__fallback"><i></i><i></i></span>
                 </div>
                 <button class="mixtape-deck__eject" type="button" data-tape-eject hidden aria-label="Eject cassette" title="Eject cassette">
-                  <svg width="10" height="29" viewBox="0 0 10 29" aria-hidden="true"><path d="M1 1h1.5v27H1zM4 1v27l5-13.5Z" fill="currentColor"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </button>
                 <button class="mixtape-deck__reinsert" type="button" data-tape-reinsert hidden aria-label="Push cassette back in" title="Push cassette back in">
-                  <svg width="10" height="29" viewBox="0 0 10 29" aria-hidden="true"><path d="M1 1h1.5v27H1zM4 1v27l5-13.5Z" transform="translate(10 0) scale(-1 1)" fill="currentColor"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: scaleX(-1)"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </button>
                 <button class="mixtape-deck__grip" type="button" data-tape-grip hidden aria-label="Return cassette to shelf"></button>
                 <svg class="mixtape-deck__lid" width="97" height="79" viewBox="0 0 97 79" aria-hidden="true">
@@ -134,15 +186,9 @@
                   <span data-tape-artist></span>
                 </div>
                 <div class="mixtape-transport__keys" data-tape-keys hidden>
-                  <button type="button" data-tape-skip="-1" aria-label="Rewind" title="Hold to rewind" disabled>
-                    <svg width="13" height="12" viewBox="0 0 14 12" aria-hidden="true"><path d="M7 2 1 6l6 4Zm6 0L7 6l6 4Z" fill="currentColor"/></svg>
-                  </button>
                   <button type="button" data-tape-toggle aria-label="Pause cassette" title="Pause cassette">
-                    <svg class="mixtape-transport__pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zm4 0h2v8H7z" fill="currentColor"/></svg>
-                    <svg class="mixtape-transport__play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2v8l6-4Z" fill="currentColor"/></svg>
-                  </button>
-                  <button type="button" data-tape-skip="1" aria-label="Fast-forward" title="Hold to fast-forward" disabled>
-                    <svg width="13" height="12" viewBox="0 0 14 12" aria-hidden="true"><path d="M1 2v8l6-4Zm6 0v8l6-4Z" fill="currentColor"/></svg>
+                    <svg class="mixtape-transport__pause" width="16" height="16" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zm4 0h2v8H7z" fill="currentColor"/></svg>
+                    <svg class="mixtape-transport__play" width="16" height="16" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2v8l6-4Z" fill="currentColor"/></svg>
                   </button>
                 </div>
                 <input class="mixtape-transport__seek" data-tape-seek type="range" min="0" max="1" step="any" value="0" aria-label="Cassette playback position" hidden disabled />
@@ -155,7 +201,8 @@
         <section class="portfolio-visuals" aria-label="Cases">
           <article class="portfolio-project" data-portfolio-project data-project-code="Grisha Silin" data-project-title="@yiagrisha" data-project-heading="Grisha Silin × @yiagrisha">
             <div class="portfolio-case-video ids__rounded" data-case-video>
-              <video id="seller-portal-reel" src="images/portfolio/video/kniga-skeleton-v2-dec08.mp4?v=pages-dec08" poster="images/portfolio/video/kniga-skeleton-v2-dec08.jpg" muted loop playsinline preload="none" aria-label="M.Video seller portal demo"></video>
+              <img class="portfolio-case-video__poster" src="images/portfolio/video/kniga-skeleton-v2-dec14.webp?v=3e068b49" alt="" width="1080" height="1080" fetchpriority="high" />
+              <video id="seller-portal-reel" data-src="images/portfolio/video/kniga-skeleton-v2-dec14.mp4?v=6c2cf258" muted loop playsinline preload="none" aria-label="M.Video seller portal demo"></video>
               <button type="button" class="portfolio-case-video__toggle" data-video-toggle hidden
                 aria-label="Play video" aria-controls="seller-portal-reel">
                 <span class="portfolio-case-video__glyph" aria-hidden="true">
@@ -175,7 +222,8 @@
           </article>
           <article class="portfolio-project" data-portfolio-project data-project-code="2026" data-project-company="MV" data-project-title="Papkich" data-project-heading="M.Video">
             <div class="portfolio-case-video ids__rounded" data-case-video>
-              <video id="papkich-promo-reel" src="images/portfolio/video/papkich-promo.mp4?v=pages-dec08" poster="images/portfolio/video/papkich-promo.jpg?v=dec06-update" muted loop playsinline preload="none" aria-label="Papkich promo"></video>
+              <img class="portfolio-case-video__poster" src="images/portfolio/video/papkich-promo.webp?v=1d304c6a" alt="" width="1080" height="1080" decoding="async" />
+              <video id="papkich-promo-reel" data-src="images/portfolio/video/papkich-promo.mp4?v=bd00c45b" muted loop playsinline preload="none" aria-label="Papkich promo"></video>
               <button type="button" class="portfolio-case-video__toggle" data-video-toggle hidden
                 aria-label="Play video" aria-controls="papkich-promo-reel">
                 <span class="portfolio-case-video__glyph" aria-hidden="true">
@@ -195,17 +243,39 @@
       </div>
     </main>
 
-    <script src="js/portfolio-video.js?v=video-tap" defer></script>
-    <script type="module" src="js/portrait-scroll.js?v=frame-packs"></script>
-    <script type="module" src="js/layout-sample.js?v=contact-layer"></script>
+    <script src="js/portfolio-video.js?v=d55d71ca" defer></script>
+    <script type="module" src="js/portrait-scroll.js?v=67744327"></script>
+    <script type="module" src="js/layout-sample.js?v=5f21d06c"></script>
     <script type="module">
       const desktopShelf = matchMedia("(min-width: 720px)");
       let shelfLoaded = false;
-      function syncShelf() {
+      const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+      const once = (target, type) => new Promise((done) => target.addEventListener(type, done, {once: true}));
+      // The videos and the portrait come first; the cassette player is a
+      // secondary piece that loads once they have what they need.
+      async function primaryContent() {
+        if (document.readyState !== "complete") await once(window, "load");
+        const onScreen = [...document.querySelectorAll(".portfolio-visuals video")].filter((video) => {
+          const box = video.getBoundingClientRect();
+          return box.bottom > 0 && box.top < innerHeight;
+        });
+        const portrait = document.querySelector("[data-portrait-scroll]");
+        await Promise.race([
+          Promise.all([
+            ...onScreen.map((video) => video.readyState >= 4 || once(video, "canplaythrough")),
+            !portrait || portrait.hasAttribute("data-frames-ready") || once(window, "portfolio:portrait-ready"),
+          ]),
+          wait(8000),
+        ]);
+        await new Promise((done) => (window.requestIdleCallback ?? setTimeout)(done, {timeout: 1000}));
+      }
+      const primary = primaryContent();
+      async function syncShelf() {
         if (desktopShelf.matches && !shelfLoaded) {
           shelfLoaded = true;
-          import("./js/portfolio-mixtape.js?v=shelf-art-dec08");
-          import("./js/portfolio-cable.js?v=desktop-only");
+          await primary;
+          import("./js/portfolio-mixtape.js?v=4d13c73c");
+          import("./js/portfolio-cable.js?v=6722dabc");
         } else if (!desktopShelf.matches && shelfLoaded) {
           document.querySelector("[data-tape-audio]")?.pause();
         }
@@ -213,6 +283,6 @@
       syncShelf();
       desktopShelf.addEventListener("change", syncShelf);
     </script>
-    <script type="module" src="js/portfolio-badges.js?v=fling"></script>
+    <script type="module" src="js/portfolio-badges.js?v=81fdc94e"></script>
   </body>
 </html>

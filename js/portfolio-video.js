@@ -11,6 +11,16 @@ document.querySelectorAll("[data-case-video]").forEach((frame) => {
   let pressAnimation;
   video.muted = true;
 
+  // The file is attached only when the frame nears the screen; until then the
+  // poster image (the video's first frame) stands in for it.
+  const load = () => {
+    const source = video.dataset.src;
+    if (!source || video.getAttribute("src")) return;
+    video.preload = "auto";
+    video.src = source;
+  };
+  video.addEventListener("playing", () => frame.setAttribute("data-video-ready", ""), { once: true });
+
   const sync = () => {
     const playing = !video.paused && !video.ended;
     frame.toggleAttribute("data-playing", playing);
@@ -18,6 +28,7 @@ document.querySelectorAll("[data-case-video]").forEach((frame) => {
   };
 
   const play = () => {
+    load();
     video.play().catch(sync); // A blocked autoplay leaves the frame available to click.
     sync();
   };
@@ -64,6 +75,11 @@ document.querySelectorAll("[data-case-video]").forEach((frame) => {
     if (motion.matches) pressAnimation?.cancel();
     updatePlayback();
   });
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    load();
+    observer.disconnect();
+  }, { rootMargin: "50% 0px" }).observe(frame);
   new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
     updatePlayback();

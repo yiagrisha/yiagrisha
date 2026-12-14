@@ -1,4 +1,4 @@
-import {playPortfolioSound} from "./portfolio-sfx.js";
+import {playPortfolioSound} from "./portfolio-sfx.js?v=3b05be81";
 
 // Center the intro itself, rather than reserving a full screen before the work.
 const mobileIntro = document.querySelector(".portfolio-profile");
@@ -12,6 +12,33 @@ if (mobileIntro) {
   new ResizeObserver(positionIntro).observe(mobileIntro);
   mobile.addEventListener("change", positionIntro);
   positionIntro();
+}
+
+// Desktop: report the sidebar content height so the shared top inset never
+// pushes the sidebar past the viewport, keeping the first video level with
+// the avatar.
+const sidebar = document.querySelector(".left-column");
+if (sidebar) {
+  const layout = sidebar.closest(".portfolio-layout");
+  const desktop = matchMedia("(width >= 720px)");
+  const measureSidebar = () => {
+    if (!desktop.matches) {
+      layout.style.removeProperty("--portfolio-sidebar-content");
+      return;
+    }
+    const items = [...sidebar.children].filter((child) => {
+      const style = getComputedStyle(child);
+      return style.display !== "none" && style.position !== "absolute" && style.position !== "fixed";
+    });
+    const gap = parseFloat(getComputedStyle(sidebar).rowGap) || 0;
+    const height = items.reduce((sum, child) => sum + child.getBoundingClientRect().height, 0)
+      + gap * Math.max(0, items.length - 1);
+    layout.style.setProperty("--portfolio-sidebar-content", `${Math.ceil(height)}px`);
+  };
+  const observer = new ResizeObserver(measureSidebar);
+  [...sidebar.children].forEach((child) => observer.observe(child));
+  desktop.addEventListener("change", measureSidebar);
+  measureSidebar();
 }
 
 const contacts = document.querySelector("[data-contact-disclosure]");

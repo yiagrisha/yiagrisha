@@ -1,4 +1,4 @@
-import {turnCloseCable,musicCloseCable} from "./portrait-cable-closeup.js?v=right-lead-end";
+import {turnCloseCable,musicCloseCable} from "./portrait-cable-closeup.js?v=17abd7b6";
 
 const portrait = document.querySelector("[data-portrait-scroll]");
 if (portrait) mount(portrait);
@@ -12,6 +12,11 @@ function mount(portrait) {
   const smooth=p=>p*p*(3-2*p);
 
   const desktop=matchMedia("(min-width: 720px)");
+  // The listening take waits for the cassette shelf, which itself loads
+  // after the videos and the opening portrait frames.
+  const shelf=document.querySelector("[data-mixtape]");
+  let shelfReady=Boolean(shelf?.hasAttribute("data-shelf-ready"));
+  window.addEventListener("portfolio:shelf-ready",()=>{ shelfReady=true; pump(); },{once:true});
   const chunkSize=16;
   const pad=i=>String(i).padStart(3,"0");
   const anchor=38;
@@ -170,6 +175,7 @@ function mount(portrait) {
         }
         set.frames[i]=frame;
         set.decoded++;
+        if(set===turn&&set.decoded===chunkSize) announceReady();
       } catch {
         if(url) URL.revokeObjectURL(url);
       }
@@ -199,16 +205,24 @@ function mount(portrait) {
       void load(turn,chunk,turn.decoded<chunkSize?"high":"auto");
     }
 
-    // Prepare the desktop listening take in the background once the opening
-    // turn is usable, and prioritize it when a cassette goes into the deck.
+    // Load the desktop listening take as soon as a cassette goes into the
+    // deck; otherwise only in the background once the shelf and the whole
+    // turn are in.
     const inserted=Boolean(deck?.hasAttribute("data-loaded")||deck?.hasAttribute("data-playing"));
-    const early=turn.decoded>=chunkSize&&!navigator.connection?.saveData;
+    const early=shelfReady&&turn.chunks.every(b=>b.state!=="queued")&&!navigator.connection?.saveData;
     if(!desktop.matches||(!inserted&&!early)) return;
     while(music.workers<(inserted?2:1)) {
       const chunk=music.chunks.find(b=>b.state==="queued");
       if(!chunk) break;
       void load(music,chunk,inserted?"high":"low");
     }
+  }
+
+  // Tells the page the portrait can animate, so secondary parts may load.
+  function announceReady() {
+    if(portrait.hasAttribute("data-frames-ready")) return;
+    portrait.setAttribute("data-frames-ready","");
+    window.dispatchEvent(new Event("portfolio:portrait-ready"));
   }
 
   const travelTime=(from,to)=>clamp(Math.abs(to-from)*10,140,720);

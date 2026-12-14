@@ -1,5 +1,5 @@
 import * as T from "./lib/three/three.module.js";
-import {createHangingCable} from "./hanging-cable.js?v=quicker-wire";
+import {createHangingCable} from "./hanging-cable.js?v=7133a3c6";
 
 const desktop=matchMedia("(min-width: 720px)");
 const column=document.querySelector(".left-column");
@@ -135,7 +135,8 @@ function mountCable() {
 
   function measure() {
     const box=column.getBoundingClientRect(),photo=portrait.getBoundingClientRect(),plug=jack.getBoundingClientRect();
-    active=desktop.matches&&box.width>0&&plug.height>0&&plug.top>photo.bottom+24;
+    active=desktop.matches&&box.width>0&&plug.height>0&&plug.top>photo.bottom+24
+      &&!deck.closest("[data-tapes-pending]");
     surface.toggleAttribute("hidden",!active);
     fittings.toggleAttribute("hidden",!active);
     if (!active) {
@@ -173,6 +174,12 @@ function mountCable() {
   function draw(time) {
     frame=undefined;
     if (!active||!visible||document.hidden) return;
+    // While the player drops in, keep the plug end attached to the moving jack.
+    if (time<entranceUntil) {
+      const box=column.getBoundingClientRect(),plug=jack.getBoundingClientRect();
+      x1=plug.left-box.left+leftBleed+.55;
+      y1=plug.top+plug.height/2-box.top;
+    }
     if (!motion.matches&&time-lastPaint<31) { frame=requestAnimationFrame(draw); return; }
     const dt=lastPaint?Math.min(.038,(time-lastPaint)*.001):1/30;
     lastPaint=time;
@@ -431,6 +438,13 @@ function mountCable() {
   function wake() {
     if(frame===undefined&&active&&visible&&!document.hidden) frame=requestAnimationFrame(draw);
   }
+  let entranceUntil=0;
+  window.addEventListener("portfolio:shelf-ready",measure);
+  window.addEventListener("portfolio:shelf-entrance",({detail})=>{
+    entranceUntil=performance.now()+detail.duration;
+    if(!motion.matches) surface.animate([{opacity:0},{opacity:1}],{duration:260,easing:"ease-out"});
+    measure();
+  });
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
     if(visible) measure();

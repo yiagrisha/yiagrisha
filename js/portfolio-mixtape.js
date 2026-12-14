@@ -1,15 +1,17 @@
-import {playPortfolioSound} from "./portfolio-sfx.js";
+import {playPortfolioSound} from "./portfolio-sfx.js?v=3b05be81";
 
 const root = document.querySelector("[data-mixtape]");
 const manifest = new URL("../images/portfolio/mixtape/mixtape.json", import.meta.url);
 const assets = new URL(".", manifest);
-const SHUTTLE_RATE = 3.5;
 if (root) fetch(manifest, {cache:"no-cache"}).then((res) => {
   if (!res.ok) throw Error("Mixtape configuration not found");
   return res.json();
-}).then(mount).catch(console.warn);
+}).then(mount).catch((error) => {
+  console.warn(error);
+  window.dispatchEvent(new Event("portfolio:shelf-ready"));
+});
 
-function mount({tracks,demo=false}) {
+function mount({tracks}) {
   const shelf = root.querySelector("[data-tape-shelf]");
   const deck = root.querySelector("[data-tape-deck]");
   const well = root.querySelector("[data-tape-well]");
@@ -22,8 +24,7 @@ function mount({tracks,demo=false}) {
   const isSeated = () => transport.hasAttribute("data-seated");
   const toggle = root.querySelector("[data-tape-toggle]");
   const seek = root.querySelector("[data-tape-seek]");
-  const skip = [...root.querySelectorAll("[data-tape-skip]")];
-  let seekPointer, shuttle, shuttleContext, shuttleMedia;
+  let seekPointer;
   const audio = root.querySelector("[data-tape-audio]");
   const title = root.querySelector("[data-tape-title]");
   const artist = root.querySelector("[data-tape-artist]");
@@ -89,7 +90,7 @@ function mount({tracks,demo=false}) {
     const unavailable = error && (selection < 0 || selection === loaded);
     const track = tracks[selection];
     const label = unavailable ? "Audio unavailable" : track?.title ?? "";
-    const credit = track ? (demo ? "Demo · " : "") + track.artist : "";
+    const credit = track?.artist ?? "";
     if (title.textContent !== label) title.textContent = title.title = label;
     if (artist.textContent !== credit) artist.textContent = artist.title = credit;
     title.parentElement.toggleAttribute("data-error", unavailable);
@@ -127,7 +128,7 @@ function mount({tracks,demo=false}) {
 
   function sync() {
     const seated = loaded >= 0 && !ejected && !inserting();
-    const playing = seated && (shuttle ? shuttle.wasPlaying : !audio.paused && !audio.ended);
+    const playing = seated && !audio.paused && !audio.ended;
     deck.toggleAttribute("data-playing",playing);
     transport.toggleAttribute("data-playing",playing);
     deck.toggleAttribute("data-ejected",ejected);
@@ -147,7 +148,6 @@ function mount({tracks,demo=false}) {
     toggle.title = action;
     if (!seated) {
       seekPointer = undefined;
-      stopShuttle(false);
     }
     syncSeek();
     grip.hidden = loaded < 0 || !ejected;
@@ -169,7 +169,6 @@ function mount({tracks,demo=false}) {
     error = false;
     audio.pause();
     audio.src = new URL(tracks[i].audio,assets);
-    prepareShuttleAudio();
     audio.loop = tracks[i].loop === true;
     deck.setAttribute("data-loaded","");
     slots.forEach((slot,j) => slot.toggleAttribute("data-loaded",j === i));
@@ -206,8 +205,6 @@ function mount({tracks,demo=false}) {
     error = false;
     audio.pause();
     audio.removeAttribute("src");
-    shuttleMedia?.controller.abort();
-    shuttleMedia = undefined;
     audio.load();
     deck.removeAttribute("data-loaded");
     slots.forEach((s) => s.removeAttribute("data-loaded"));
@@ -299,7 +296,6 @@ function mount({tracks,demo=false}) {
   function syncSeek() {
     const enabled = canSeek();
     seek.disabled = !enabled;
-    skip.forEach((button) => { button.disabled = !enabled; });
     if (!enabled) {
       seek.value = "0";
       transport.style.setProperty("--seek-progress","0%");
@@ -325,148 +321,6 @@ function mount({tracks,demo=false}) {
     else audio.pause();
     sync();
   });
-  function prepareShuttleAudio() {
-    const AudioContextType = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextType || !audio.src) return;
-    try {
-      shuttleContext ??= new AudioContextType();
-      const resume = shuttleContext.state === "running" ? Promise.resolve(true) :
-        shuttleContext.resume().then(() => true, () => false);
-      if (shuttleMedia?.url !== audio.src) {
-        shuttleMedia?.controller.abort();
-        const controller = new AbortController();
-        const media = { url: audio.src, controller };
-        media.ready = fetch(media.url, { signal: controller.signal })
-          .then((response) => {
-            if (!response.ok) throw Error("Cassette audio is unavailable");
-            return response.arrayBuffer();
-          })
-          .then((bytes) => shuttleContext.decodeAudioData(bytes))
-          .catch(() => null);
-        shuttleMedia = media;
-      }
-      return { media: shuttleMedia, resume };
-    } catch {
-      return undefined;
-    }
-  }
-
-  function shuttlePosition(state) {
-    const elapsed = (performance.now() - state.started) / 1000;
-    return Math.max(0, Math.min(audio.duration, state.position + state.direction * elapsed * SHUTTLE_RATE));
-  }
-
-  function moveShuttle(state) {
-    if (!state || !canSeek()) return;
-    const position = shuttlePosition(state);
-    if (Math.abs(audio.currentTime - position) > .015) seekTo(position);
-  }
-
-  async function soundShuttle(state) {
-    const prepared = prepareShuttleAudio();
-    if (!prepared) return;
-    const {media,resume} = prepared;
-    const [forward, running] = await Promise.all([media.ready, resume]);
-    if (!forward || !running || shuttle !== state || shuttleMedia !== media || !canSeek()) return;
-
-    if (state.direction < 0 && !media.reversed) {
-      const reversed = shuttleContext.createBuffer(forward.numberOfChannels, forward.length, forward.sampleRate);
-      for (let channel = 0; channel < forward.numberOfChannels; channel++) {
-        const data = reversed.getChannelData(channel);
-        data.set(forward.getChannelData(channel));
-        data.reverse();
-      }
-      media.reversed = reversed;
-    }
-    const buffer = state.direction > 0 ? forward : media.reversed;
-    const position = shuttlePosition(state);
-    const offset = state.direction > 0 ? position : buffer.duration - position;
-    if (offset >= buffer.duration - .01) return;
-
-    const context = shuttleContext;
-    const source = context.createBufferSource();
-    const gain = context.createGain();
-    const now = context.currentTime;
-    source.buffer = buffer;
-    source.playbackRate.value = SHUTTLE_RATE;
-    gain.gain.setValueAtTime(0,now);
-    gain.gain.linearRampToValueAtTime(audio.volume*.85,now+.012);
-    source.connect(gain).connect(context.destination);
-    source.onended = () => {
-      source.disconnect();
-      gain.disconnect();
-      if (shuttle === state) {
-        state.voice = undefined;
-        deck.removeAttribute("data-tape-shuttle-audio");
-      }
-    };
-    source.start(now,Math.max(0,offset));
-    state.voice = { source, gain };
-    deck.setAttribute("data-tape-shuttle-audio", state.direction > 0 ? "forward" : "reverse");
-  }
-
-  function startShuttle(button, input) {
-    if (shuttle || !canSeek()) return;
-    shuttle = {
-      button, ...input, direction: Number(button.dataset.tapeSkip),
-      position: audio.currentTime, started: performance.now(),
-      wasPlaying: !audio.paused && !audio.ended,
-    };
-    if (shuttle.wasPlaying) audio.pause();
-    button.setAttribute("data-tape-shuttling","");
-    shuttle.timer = setInterval(() => moveShuttle(shuttle), 55);
-    soundShuttle(shuttle).catch(() => {});
-  }
-
-  function stopShuttle(resume = true) {
-    if (!shuttle) return;
-    const state = shuttle;
-    shuttle = undefined;
-    clearInterval(state.timer);
-    state.button.removeAttribute("data-tape-shuttling");
-    deck.removeAttribute("data-tape-shuttle-audio");
-    if (state.voice) {
-      const {source,gain} = state.voice;
-      const now = shuttleContext.currentTime;
-      gain.gain.cancelScheduledValues(now);
-      gain.gain.setTargetAtTime(0,now,.004);
-      source.stop(now+.015);
-    }
-    if (!resume) return;
-    moveShuttle(state);
-    if (state.wasPlaying && canSeek() && audio.currentTime < audio.duration) playback();
-  }
-
-  for (const button of skip) {
-    button.addEventListener("pointerdown", (event) => {
-      if (event.button !== 0 || shuttle || !canSeek()) return;
-      button.setPointerCapture(event.pointerId);
-      startShuttle(button, { pointerId: event.pointerId });
-    });
-    for (const type of ["pointerup","pointercancel","lostpointercapture"]) {
-      button.addEventListener(type, (event) => {
-        if (shuttle?.pointerId === event.pointerId) stopShuttle();
-      });
-    }
-    button.addEventListener("keydown", (event) => {
-      if (event.key !== " " && event.key !== "Enter") return;
-      event.preventDefault();
-      if (!event.repeat) startShuttle(button, { key: event.key });
-    });
-    button.addEventListener("keyup", (event) => {
-      if (shuttle?.button !== button || shuttle.key !== event.key) return;
-      event.preventDefault();
-      stopShuttle();
-    });
-    button.addEventListener("blur", () => {
-      if (shuttle?.button === button && shuttle.key) stopShuttle();
-    });
-    // An accessibility action without a key or pointer still nudges the tape.
-    button.addEventListener("click", (event) => {
-      if (event.detail === 0 && !shuttle) seekTo(audio.currentTime + Number(button.dataset.tapeSkip) * .5);
-    });
-  }
-  window.addEventListener("blur", () => stopShuttle());
   seek.addEventListener("pointerdown", (event) => {
     if (!seek.disabled) seekPointer = event.pointerId;
   });
@@ -480,7 +334,7 @@ function mount({tracks,demo=false}) {
   seek.addEventListener("lostpointercapture",releaseSeek);
   ["play","playing","pause","emptied"].forEach((event) => audio.addEventListener(event,sync));
   audio.addEventListener("ended", () => {
-    if (audio.ended && !audio.loop && !shuttle) {
+    if (audio.ended && !audio.loop) {
       ejectTape({focusReinsert:transport.contains(document.activeElement) || document.activeElement === eject});
     }
     sync();
@@ -612,7 +466,33 @@ function mount({tracks,demo=false}) {
       if(transfer && performance.now()-transfer.at<transfer.duration)return transfer;
       transfer=undefined;
     }}).catch((error) => console.warn("Using the cassette shelf fallback.",error))
-    .finally(() => root.removeAttribute("data-tapes-pending"));
+    .then((shelf3D) => {
+      root.removeAttribute("data-tapes-pending");
+      root.setAttribute("data-shelf-ready","");
+      window.dispatchEvent(new Event("portfolio:shelf-ready"));
+      dropIn(shelf3D);
+    });
+
+  // The player arrives after the rest of the page, so it lands rather than
+  // popping in: the deck drops first, then the cassettes fall onto the shelf.
+  function dropIn(shelf3D) {
+    if (motion.matches) return;
+    const bounce = "cubic-bezier(.3,1.4,.55,1)";
+    const fall = (el,distance,delay,duration) => el?.animate(
+      [{transform:`translateY(${-distance}px)`},{transform:"none"}],
+      {duration,delay,easing:bounce,fill:"backwards"});
+    const fade = (el,delay,duration) => el?.animate(
+      [{opacity:0},{opacity:1}],{duration,delay,easing:"ease-out",fill:"backwards"});
+    const dock = root.querySelector(".mixtape-transport-dock");
+    fall(deck,18,0,520); fade(deck,0,220);
+    fall(dock,10,60,480); fade(dock,60,220);
+    fade(root.querySelector(".mixtape-3d"),120,200);
+    slots.forEach((slot,i) => fall(slot,34,160+i*60,440));
+    const total = 160+(slots.length-1)*60+440+40;
+    // The 3D tapes and the headphone cable follow the moving elements.
+    shelf3D?.kick(total);
+    window.dispatchEvent(new CustomEvent("portfolio:shelf-entrance",{detail:{duration:total}}));
+  }
 }
 
 function guideInsertion(rail,previousGuide,previous,x,y) {
@@ -681,7 +561,7 @@ async function mount3D({slots,tracks,well,deck,motion,scale,ejectDistance,entryG
   const artwork=[];
   // Settles after the image is painted into its texture, or if it fails to load.
   const loadArt=(art,src,paint)=>artwork.push(new Promise((done)=>{
-    art.onload=()=>{paint();done();};
+    art.onload=()=>{paint();done();wake();};
     art.onerror=done;
     art.src=src;
   }));
@@ -958,6 +838,8 @@ async function mount3D({slots,tracks,well,deck,motion,scale,ejectDistance,entryG
     gap:{value:i===slots.length-1?0:tapeGap,velocity:0,last:-1}}));
   // A damped spring retains its velocity when the next tape is selected.
   // This avoids a new sharp start every time the pointer crosses a case.
+  // Set by any spring still moving this frame; an idle frame stops the loop.
+  let busy=false, animateUntil=0;
   function settle(state,target,rate,dt) {
     if(motion.matches){state.value=target;state.velocity=0;return target;}
     const offset=state.value-target;
@@ -967,7 +849,7 @@ async function mount3D({slots,tracks,well,deck,motion,scale,ejectDistance,entryG
     state.velocity=(state.velocity-rate*slope*dt)*decay;
     if(Math.abs(state.value-target)<.0002&&Math.abs(state.velocity)<.001){
       state.value=target;state.velocity=0;
-    }
+    } else busy=true;
     return state.value;
   }
   function render(time){
@@ -977,6 +859,7 @@ async function mount3D({slots,tracks,well,deck,motion,scale,ejectDistance,entryG
     if ((!seen&&!primaryCarry&&!returns.size&&!renderer.domElement.classList.contains("mixtape-3d--carry")) || document.hidden) return;
     const dt=old?Math.min(.05,(time-old)/1000):1/60;
     old=time;
+    busy=false;
     const canvas=renderer.domElement;
     const overlay=Boolean(primaryCarry||returns.size);
     if (overlay !== canvas.classList.contains("mixtape-3d--carry")) {
@@ -1069,6 +952,8 @@ async function mount3D({slots,tracks,well,deck,motion,scale,ejectDistance,entryG
       // Keep the rightmost tape upright across the small gap between it and its support.
       const hoverKeepsUpright=pair&&(hovered===i||hovered===pair.support);
       if (hoverKeepsUpright) pair.uprightUntil=time+leanReturnDelay;
+      // While hovered nothing changes; afterwards keep drawing until the lean returns.
+      if (pair&&!hoverKeepsUpright&&time<pair.uprightUntil) busy=true;
       // At full lean the top reaches its neighbor across the existing shelf gap.
       const shelfTarget=pair&&hasSupport(i)&&!hoverKeepsUpright&&(motion.matches||time>=pair.uprightUntil)
         ? pair.direction*Math.asin(Math.min(.14,gap/Math.max(1,shelfHeight-1))) : 0;
@@ -1191,11 +1076,9 @@ async function mount3D({slots,tracks,well,deck,motion,scale,ejectDistance,entryG
       }
       pivot.position.set(px-left,h-(py-top),moving?90:docked?20:(open===i?32:0)+shelfZ);
       if (masked) dockedTapes.add(pivot);
-      const shuttleAudio=deck.getAttribute("data-tape-shuttle-audio");
-      if(loaded===i&&!getEjected()&&!moving&&(isPlaying()||shuttleAudio)&&!motion.matches){
-        const speed=shuttleAudio==="reverse"?-SHUTTLE_RATE:shuttleAudio==="forward"?SHUTTLE_RATE:1;
-        hubs[0].rotation.y+=dt*4.5*speed;
-        hubs[1].rotation.y+=dt*5.65*speed;
+      if(loaded===i&&!getEjected()&&!moving&&isPlaying()&&!motion.matches){
+        hubs[0].rotation.y+=dt*4.5;
+        hubs[1].rotation.y+=dt*5.65;
       }
     });
     for (const pivot of dockedTapes) pivot.visible=false;
@@ -1220,16 +1103,26 @@ async function mount3D({slots,tracks,well,deck,motion,scale,ejectDistance,entryG
       renderer.autoClear=true;
       for (const {pivot} of others) pivot.visible=true;
     }
-    raf=requestAnimationFrame(render);
+    // Draw again only while a spring, a carried tape, a playing reel or the
+    // entrance is moving; otherwise sleep until something wakes the shelf.
+    const spinning=loaded>=0&&isPlaying()&&!getEjected()&&!motion.matches;
+    if(busy||overlay||primaryCarry||spinning||time<animateUntil) raf=requestAnimationFrame(render);
+    else old=0;
   }
   const wake=()=>{if(raf===undefined&&(seen||getCarry()||getReturns().size)&&!document.hidden){old=0;raf=requestAnimationFrame(render);}};
   new IntersectionObserver(([entry])=>{seen=entry.isIntersecting;if(seen)wake();}).observe(root);
   document.addEventListener("visibilitychange",wake);
-  window.addEventListener("pointermove",wake);
+  for (const type of ["pointermove","pointerdown","pointerup","keydown","focusin","resize"]) window.addEventListener(type,wake,{passive:true});
+  // Shelf, deck and transport state changes are all reflected in attributes.
+  new MutationObserver(wake).observe(root,{subtree:true,attributes:true,
+    attributeFilter:["data-open","data-tilt","data-loaded","data-playing","data-ejected","data-seated","data-dragging"]});
+  new ResizeObserver(wake).observe(root);
   renderer.domElement.addEventListener("webglcontextlost",()=>{seen=false;root.removeAttribute("data-model");renderer.domElement.hidden=true;});
   wake();
   await Promise.all(artwork);
   // Let the render loop upload the finished textures before the shelf appears.
   await new Promise((done)=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+  // Keep drawing for a while, e.g. while DOM animations move the slots.
+  return {kick(ms){animateUntil=Math.max(animateUntil,performance.now()+ms);wake();}};
 
 }

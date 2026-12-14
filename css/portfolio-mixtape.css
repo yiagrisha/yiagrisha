@@ -101,11 +101,14 @@
   display: grid;
   place-items: center;
   writing-mode: vertical-rl;
+  font-weight: 500;
   letter-spacing: .08em;
   text-shadow: 0 1px 2px #2228;
 }
 .mixtape-tape[data-open] .mixtape-tape__fallback { writing-mode: horizontal-tb; }
-.mixtape[data-tapes-pending] :is(.mixtape-tape, .mixtape-3d) { visibility: hidden; }
+/* The player keeps its place in the sidebar but stays invisible until its
+   artwork is in; then it drops in (see portfolio-mixtape.js). */
+.mixtape[data-tapes-pending] { visibility: hidden; }
 .mixtape[data-model] .mixtape-tape__fallback,
 .mixtape[data-model] .mixtape-deck__fallback { visibility: hidden; }
 
@@ -177,13 +180,12 @@
 .ids.portfolio-page .mixtape :is(.mixtape-deck__eject, .mixtape-deck__reinsert, .mixtape-deck__grip)[hidden] { display: none; }
 /* The same space is reserved whether the shelf is previewing or playing. */
 .mixtape-transport-dock {
-  block-size: calc(32px + var(--portfolio-label-line));
+  block-size: calc(44px + var(--portfolio-label-line));
   display: flow-root;
 }
 .mixtape-transport :is([data-tape-keys], [data-tape-seek])[hidden] { display: none; }
 
 .mixtape-transport {
-  --transport-radius: min(var(--portfolio-intro-radius), 18px);
   --seek-progress: 0%;
   --seek-hover-layer: transparent;
   --seek-surface: color-mix(in srgb, var(--portfolio-muted) 9%, var(--portfolio-paper));
@@ -196,9 +198,10 @@
   align-items: center;
   gap: 5px;
   inline-size: 100%;
-  block-size: 36px;
+  /* Same height and corners as the Contact button. */
+  block-size: var(--portfolio-contact-height);
   margin-block-start: 0;
-  padding-inline: 10px 5px;
+  padding-inline: 16px 12px;
   border-radius: var(--portfolio-intro-radius);
   corner-shape: squircle;
   overflow: hidden;
@@ -206,16 +209,6 @@
     linear-gradient(to right, var(--seek-hover-layer) var(--seek-progress), transparent var(--seek-progress)),
     linear-gradient(to right, var(--seek-fill) var(--seek-progress), var(--seek-surface) var(--seek-progress));
   color: var(--mixtape-control-ink);
-}
-@supports not (corner-shape: squircle) {
-  .mixtape-transport {
-    border-radius: 0;
-    mask:
-      url('data:image/svg+xml;utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="m0,1 c0,-1 0,-1 1,-1 l99,0 l0,100 l-100,0 Z"/></svg>') top left / calc(var(--transport-radius) * 100) no-repeat intersect,
-      url('data:image/svg+xml;utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="m0,0 l99,0 c1,0 1,0 1,1 l0,99 l-100,0 l0,-100 Z"/></svg>') top right / calc(var(--transport-radius) * 100) no-repeat intersect,
-      url('data:image/svg+xml;utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="m0,0 l100,0 l0,99 c0,1 0,1 -1,1 l-99,0 Z"/></svg>') bottom right / calc(var(--transport-radius) * 100) no-repeat intersect,
-      url('data:image/svg+xml;utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="m0,0 l100,0 l0,100 l-99,0 c-1,0 -1,0 -1,-1 Z"/></svg>') bottom left / calc(var(--transport-radius) * 100) no-repeat intersect;
-  }
 }
 .mixtape-transport:has(.mixtape-transport__seek:enabled:hover) {
   --seek-hover-layer: var(--mixtape-control-hover);
@@ -225,6 +218,7 @@
   z-index: 1;
   min-inline-size: 0;
   font-size: 12px;
+  font-weight: 500;
   line-height: 14px;
   pointer-events: none;
 }
@@ -234,13 +228,17 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.mixtape-transport__info [data-tape-title] { color: var(--portfolio-ink); }
+.mixtape-transport__info [data-tape-title] {
+  color: var(--portfolio-ink);
+  font-size: 14px;
+  line-height: 18px;
+}
 
 .mixtape-transport__keys {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: repeat(3, 26px);
+  grid-template-columns: 26px;
   gap: 1px;
 }
 .ids.portfolio-page .mixtape-transport__keys button {
@@ -260,14 +258,6 @@
   cursor: default;
 }
 .ids.portfolio-page .mixtape :is(.mixtape-deck__eject, .mixtape-deck__reinsert, .mixtape-transport__keys button):enabled:hover {
-  background: var(--mixtape-control-hover);
-}
-.ids.portfolio-page .mixtape-transport__keys [data-tape-skip] {
-  touch-action: none;
-  -webkit-user-select: none;
-  user-select: none;
-}
-.ids.portfolio-page .mixtape-transport__keys [data-tape-shuttling] {
   background: var(--mixtape-control-hover);
 }
 .mixtape-transport[data-playing] .mixtape-transport__play,
@@ -322,19 +312,21 @@
 }
 
 .ids.portfolio-page .mixtape :is(.mixtape-deck__eject, .mixtape-deck__reinsert) {
-  inset-inline-start: calc(100% + 1px);
+  /* Same size, shape and icon size as the pause button. */
+  inset-inline-start: calc(100% + 6px);
   inset-block-start: calc(var(--cassette-window-top) + var(--cassette-window-height) / 2 + var(--cassette-center-offset, 0px));
   transform: translateY(-50%);
   display: grid;
   place-items: center;
-  width: 18px;
-  height: 52%;
+  width: 26px;
+  height: 24px;
   color: var(--mixtape-control-ink);
-  border-radius: 5px;
+  border-radius: 8px;
+  corner-shape: squircle;
   cursor: pointer;
 }
 .ids.portfolio-page .mixtape .mixtape-deck__reinsert {
-  inset-inline-start: calc(100% + var(--mixtape-eject-slide) + 1px);
+  inset-inline-start: calc(100% + var(--mixtape-eject-slide) + 6px);
 }
 .ids.portfolio-page .mixtape .mixtape-deck__grip {
   inset-inline-start: 100%;
