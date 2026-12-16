@@ -201,7 +201,7 @@
   /* Same height and corners as the Contact button. */
   block-size: var(--portfolio-contact-height);
   margin-block-start: 0;
-  padding-inline: 16px 12px;
+  padding-inline: 12px 12px;
   --ids__radius: var(--portfolio-intro-radius);
   background:
     linear-gradient(to right, var(--seek-hover-layer) var(--seek-progress), transparent var(--seek-progress)),

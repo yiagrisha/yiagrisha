@@ -16,7 +16,7 @@ body.portfolio-page {
   --portfolio-contact-menu-gap: 4px;
   --list-menu-inset: 2px;
   --list-menu-row-height: 40px;
-  --portfolio-contact-clearance: calc(var(--portfolio-contact-menu-gap) + 4 * var(--list-menu-row-height) + 2 * var(--list-menu-inset));
+  --portfolio-contact-clearance: calc(var(--portfolio-contact-menu-gap) + 4 * var(--list-menu-row-height) + 2 * var(--list-menu-inset) + 2px); /* + the 1px grey border */
   --ids__text: var(--portfolio-ink);
   --ids__link: var(--portfolio-muted);
   --ids__hover: var(--portfolio-ink);
@@ -227,8 +227,31 @@ body.portfolio-page {
   transition: transform 150ms cubic-bezier(.2,.75,.25,1);
 }
 
+/* Two containers, as on the avatar card: a grey one with the Contact
+   button's corners, and the white list 1px inside it with corners 1px
+   smaller, so the grey reads as an even hairline border (no shadow). The
+   rows inside follow the list's corners minus its 2px inset. All three use
+   the design system's squircle, an SVG mask where corner-shape is missing
+   (Safari, so every iPad/iPhone browser, and Firefox). */
+.portfolio-contact-panel__clip.ids__rounded {
+  --ids__radius: var(--portfolio-intro-radius);
+  padding: 1px;
+  background: #f0f0f0;
+}
+.ids .portfolio-contact-links.ids__rounded {
+  --ids__radius: var(--list-menu-radius);
+  box-shadow: none;
+}
+.ids .portfolio-contact-links .list-menu__item.ids__rounded {
+  --ids__radius: calc(var(--list-menu-radius) - var(--list-menu-inset));
+}
+@supports not (corner-shape: squircle) {
+  .ids .portfolio-contact-links.ids__rounded,
+  .ids .portfolio-contact-links .list-menu__item.ids__rounded { border-radius: 0; }
+}
+
 .ids .portfolio-contact-links {
-  --list-menu-radius: var(--portfolio-intro-radius);
+  --list-menu-radius: calc(var(--portfolio-intro-radius) - 1px);
   --list-menu-surface: var(--portfolio-paper);
   --list-menu-ink: var(--portfolio-ink);
   font-size: var(--portfolio-label-size);
@@ -264,8 +287,8 @@ body.portfolio-page {
   cursor: pointer;
 }
 
-/* The page uses only the medium and bold weights, so the closed menu does
-   not pull in a third font file. */
+/* The page uses only the medium weight, so the closed menu does not pull
+   in another font file. */
 .ids .portfolio-contact-links .list-menu__item {
   font-weight: 500;
 }
